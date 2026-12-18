@@ -3,134 +3,53 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Kaviru Hapuarachchi — research on how AI agents recover from failures. Publications, news, and experience.">
+  <meta name="description" content="I study how AI agents recover when the actions they take in real systems fail.">
   <meta name="author" content="Kaviru Hapuarachchi">
   <title>Kaviru Hapuarachchi</title>
   <link rel="canonical" href="https://kaviru2.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Kaviru Hapuarachchi">
-  <meta property="og:description" content="Research on how AI agents recover from failures.">
+  <meta property="og:description" content="I study how AI agents recover when the actions they take in real systems fail.">
   <meta property="og:url" content="https://kaviru2.github.io/">
   <meta property="og:type" content="profile">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead"><div class="inner">
+    <a class="brand" href="">Kaviru Hapuarachchi<small>AI agents · failure recovery</small></a>
+    <nav class="tabs" aria-label="Sections"><a href="" aria-current=page>Overview</a><a href="research/">Research</a><a href="experience/">Experience</a><a href="travels/">Travels</a><a href="everything/">Everything</a></nav>
+  </div></header>
   <div class="wrap">
-    <header>
-      <h1>Kaviru Hapuarachchi</h1>
-      <nav aria-label="Links">
-        <a href="mailto:hapuarachchikaviru@gmail.com">Email</a>
-        <a href="https://scholar.google.com/citations?user=DtsYSK4AAAAJ&amp;hl=en">Google Scholar</a>
-        <a href="https://github.com/kaviru2">GitHub</a>
-        <a href="https://www.linkedin.com/in/kaviruhapuarachchi/">LinkedIn</a>
-      </nav>
-    </header>
-
     <main id="main">
-      <section id="about" aria-labelledby="about-h">
-        <h2 id="about-h">About</h2>
-        <div class="about">
-          <div>
-            <p>
-              I’m a final-year undergraduate at the University of Colombo School
-              of Computing, graduating in May 2027. I study how AI agents recover
-              when the actions they take in real systems fail: compensation and
-              rollback, testing agents in stateful environments, and what recovery
-              looks like in deployed agent tools.
-            </p>
-            <p>
-              Previously I was a research intern at WSO2, where I worked on <a href="https://arxiv.org/abs/2605.03409">RAC</a>
-              with Srinath Perera and Frank Leymann. I’m currently in Japan on a
-              GS&#8209;JTI placement with SYNRA, and I plan to start a PhD in late 2027
-              or early 2028.
-            </p>
-          </div>
-          <!-- Photo: add <img class="photo" src="photo.jpg" alt="Kaviru Hapuarachchi"> here -->
+
+      <section class="hero">
+        <div>
+          <h1>Kaviru Hapuarachchi</h1>
+          <p class="lede">I study how AI agents recover when the actions they take in real systems fail.</p>
+          <p>I’m a final-year undergraduate at the University of Colombo School of Computing (UCSC), graduating in May 2027. My work covers compensation and rollback for LLM agents, testing agents in stateful environments, and what recovery looks like in deployed agent tools.</p><p>I was a research intern at WSO2, where I worked on <a href="https://arxiv.org/abs/2605.03409">RAC</a> with Srinath Perera and Frank Leymann. In late 2026 I spent six weeks in Higashi-Hiroshima, Japan, on a GS&#8209;JTI placement with SYNRA. I plan to start a PhD in late 2027 or early 2028.</p>
+          <ul class="chips"><li><a href="mailto:hapuarachchikaviru@gmail.com">Email</a></li><li><a href="https://scholar.google.com/citations?user=DtsYSK4AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/kaviru2">GitHub</a></li><li><a href="https://www.linkedin.com/in/kaviruhapuarachchi/">LinkedIn</a></li></ul>
         </div>
+        <div class="photo" aria-hidden="true">KH</div>
       </section>
+      <div class="now"><b>Now</b>Back in Colombo after the SYNRA placement in Japan. Finishing my final year at UCSC and preparing PhD applications.</div>
 
-      <section id="news" aria-labelledby="news-h">
-        <h2 id="news-h">News</h2>
-        <ul class="dated">
-          <li><span class="date">Nov 2026</span><div>Paper on distribution-aware execution modeling for concurrent Go programs presented at <em>ICTer 2026</em>.</div></li>
-          <li><span class="date">Nov 2026</span><div>New preprint on how AI agent harnesses and runtimes recover from failures in real use; <a href="https://zenodo.org/records/24122560" style="white-space:nowrap">replication data</a> released.</div></li>
-          <li><span class="date">Oct 2026</span><div>Started a GS&#8209;JTI placement at SYNRA in Higashi-Hiroshima, Japan.</div></li>
-          <li><span class="date">May 2026</span><div><a href="https://arxiv.org/abs/2605.03409">RAC</a> released on arXiv, accepted at <em>ACM CAIS 2026</em>.</div></li>
-        </ul>
-      </section>
+      <h2>At a glance</h2>
+      <div class="cards">
+        <a class="card" href="research/"><div class="k">6</div><div class="t">Papers &amp; reports</div><div class="d">2 peer-reviewed · agent recovery, rollback, concurrency</div><span class="go">Research →</span></a>
+        <a class="card" href="experience/"><div class="k">5</div><div class="t">Roles</div><div class="d">SYNRA (Japan), WSO2 Research, PhonicsMaker</div><span class="go">Experience →</span></a>
+        <a class="card" href="travels/"><div class="k">2</div><div class="t">Countries visited</div><div class="d">6 places on the map, plus flight routes</div><span class="go">Travels →</span></a>
+      </div>
 
-      <section id="publications" aria-labelledby="pubs-h">
-        <h2 id="pubs-h">Selected work</h2>
-        <h3 class="sub">Peer-reviewed</h3>
-        <ul class="work">
-        <li>
-          <span class="title">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</span><br>
-          <span class="authors">Srinath Perera, <strong>Kaviru Hapuarachchi</strong>, Frank Leymann, Rania Khalaf</span><br>
-          <em>ACM Conference on AI and Agentic Systems (CAIS), 2026</em> <span class="item-links"><a href="https://arxiv.org/abs/2605.03409">paper</a><span class="sep"> | </span><a href="https://github.com/wso2-incubator/research-rac">code</a></span>
-        </li>
-        <li>
-          <span class="title">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</span><br>
-          <span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br>
-          <em>ICTer 2026, Springer CCIS (to appear)</em> <span class="item-links"><a href="https://arxiv.org/abs/2606.17508">paper</a><span class="sep"> | </span><a href="https://github.com/kaviru2/Weave">code</a></span>
-        </li>
-        </ul>
-        <h3 class="sub">Preprints and reports</h3>
-        <ul class="work">
-        <li>
-          <span class="title">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</span><br>
-          <span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br>
-          <em>Preprint, 2026</em> <span class="item-links"><a href="https://zenodo.org/records/24122560">data</a></span>
-        </li>
-        <li>
-          <span class="title">Omo: Giving Continuing AI-Agent Work a Place to Return To</span><br>
-          <span class="authors"><strong>Kaviru Hapuarachchi</strong>, Harrison Edwards</span><br>
-          <em>Preprint, 2026</em> <span class="item-links"><a href="https://github.com/omoresearch/omo-space">code</a></span>
-        </li>
-        <li>
-          <span class="title">Omo Builder: Evidence-Gated Agentic Productization</span><br>
-          <span class="authors"><strong>Kaviru Hapuarachchi</strong>, Harrison Edwards</span><br>
-          <em>Technical report, 2026</em> <span class="item-links"><a href="https://doi.org/10.13140/RG.2.2.29512.89604">report</a></span>
-        </li>
-        <li>
-          <span class="title">Leveraging RAFT to Empower Confident First-Aid Decisions in Emergencies</span><br>
-          <span class="authors"><strong>Kaviru Hapuarachchi</strong>, Shakthi Warnakulasooriya</span><br>
-          <em>Preprint, 2024</em> <span class="item-links"><a href="https://doi.org/10.13140/RG.2.2.35911.30888">paper</a></span>
-        </li>
-        </ul>
-      </section>
+      <h2>News</h2>
+      <ul class="dated"><li><span class="date">Dec 2026</span><div>Finished the GS&#8209;JTI placement at SYNRA and returned to Sri Lanka.</div></li><li><span class="date">Nov 2026</span><div>Paper on distribution-aware execution modeling for concurrent Go programs presented at <em>ICTer 2026</em>.</div></li><li><span class="date">Nov 2026</span><div>New preprint on how AI agent harnesses and runtimes recover from failures in real use; <a href="https://zenodo.org/records/24122560">replication data</a> released.</div></li><li><span class="date">Oct 2026</span><div>Started a GS&#8209;JTI placement at SYNRA in Higashi-Hiroshima, Japan.</div></li><li><span class="date">May 2026</span><div><a href="https://arxiv.org/abs/2605.03409">RAC</a> released on arXiv, accepted at <em>ACM CAIS 2026</em>.</div></li></ul>
 
-      <section id="experience" aria-labelledby="exp-h">
-        <h2 id="exp-h">Experience</h2>
-        <ul class="dated">
-          <li><span class="date">2026–</span><div><strong>SYNRA Inc.</strong>, Higashi-Hiroshima, Japan<br><span class="desc">AI / RAG Engineer (GS&#8209;JTI placement). Building a retrieval-augmented pipeline that answers customer questions about machine-vibration reports; evaluating self-hosted LLMs for on-device use.</span></div></li>
-          <li><span class="date">2026–</span><div><strong>WSO2 Research</strong>, Colombo<br><span class="desc">Research Volunteer. LLM planning for automated penetration testing, with Srinath Perera and Suranga Seneviratne.</span></div></li>
-          <li><span class="date">2025–26</span><div><strong>WSO2 Research</strong>, Colombo<br><span class="desc">Engineering Intern (Research). Formalised compensatory rollback for LLM agents and extended REALM-Bench and τ²-Bench with disruption engines.</span></div></li>
-          <li><span class="date">2025–</span><div><strong>PhonicsMaker / Omo.Space</strong><br><span class="desc">Engineer (part-time). Maintain an AI phonics-book service with more than 1,000 paying users.</span></div></li>
-          <li><span class="date">2024–25</span><div><strong>ConvoGrid AI</strong><br><span class="desc">Conversation Design &amp; Content Strategy Associate (part-time). Data annotation and model evaluation.</span></div></li>
-        </ul>
-      </section>
+      <h2>Selected work</h2>
+      <ul class="work"><li data-kind="peer" data-topic="recovery"><span class="tag">CAIS ’26</span><span class="title">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</span><br><span class="authors">Srinath Perera, <strong>Kaviru Hapuarachchi</strong>, Frank Leymann, Rania Khalaf</span><br><em>ACM Conference on AI and Agentic Systems (CAIS), 2026</em> <span class="item-links"><a href="https://arxiv.org/abs/2605.03409">paper</a><a href="https://github.com/wso2-incubator/research-rac">code</a></span></li><li data-kind="peer" data-topic="concurrency"><span class="tag">ICTer ’26</span><span class="title">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br><em>ICTer 2026, Springer CCIS (to appear)</em> <span class="item-links"><a href="https://arxiv.org/abs/2606.17508">paper</a><a href="https://github.com/kaviru2/Weave">code</a></span></li><li data-kind="preprint" data-topic="recovery"><span class="tag">Preprint</span><span class="title">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br><em>Preprint, 2026</em> <span class="item-links"><a href="https://zenodo.org/records/24122560">data</a></span></li></ul>
+      <p style="margin-top:10px"><a href="research/">All research →</a></p>
 
-      <section id="education" aria-labelledby="edu-h">
-        <h2 id="edu-h">Education</h2>
-        <ul class="dated">
-          <li><span class="date">2023–27</span><div><strong>University of Colombo School of Computing</strong><br><span class="desc">B.Sc. (Hons) in Information Systems. GPA 3.42/4.0, Director’s List 2023.</span></div></li>
-        </ul>
-      </section>
-
-      <section id="service" aria-labelledby="service-h">
-        <h2 id="service-h">Service and awards</h2>
-        <ul class="plain">
-          <li>Chairperson, IEEE Computer Society, UCSC (2025/26)</li>
-          <li>Founder, The Daily Grind, a peer-learning community of 300+ undergraduates; Best Sustainable Impact Project 2024 (SyscoLABS)</li>
-          <li>Global Finalist, IEEE IES Generative AI Challenge 2024 (MediQ)</li>
-          <li>Finalist, I Am a Researcher 2024 (ICTER)</li>
-          <li>Web Lead, National Olympiad in Informatics 2024</li>
-        </ul>
-      </section>
     </main>
-
-    <footer>Last updated November 2026</footer>
+    <footer><span>Last updated December 2026</span><span>Plain HTML, no trackers. <a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
   </div>
 </body>
 </html>

@@ -1,0 +1,422 @@
+{
+  "name": "Kaviru Hapuarachchi",
+  "role_short": "AI agents · failure recovery",
+  "tagline": "I study how AI agents recover when the actions they take in real systems fail.",
+  "updated": "December 2026",
+  "about": [
+    "I’m a final-year undergraduate at the University of Colombo School of Computing (UCSC), graduating in May 2027. My work covers compensation and rollback for LLM agents, testing agents in stateful environments, and what recovery looks like in deployed agent tools.",
+    "I was a research intern at WSO2, where I worked on <a href=\"https://arxiv.org/abs/2605.03409\">RAC</a> with Srinath Perera and Frank Leymann. In late 2026 I spent six weeks in Higashi-Hiroshima, Japan, on a GS&#8209;JTI placement with SYNRA. I plan to start a PhD in late 2027 or early 2028."
+  ],
+  "now": "Back in Colombo after the SYNRA placement in Japan. Finishing my final year at UCSC and preparing PhD applications.",
+  "links": {
+    "Email": "mailto:hapuarachchikaviru@gmail.com",
+    "Google Scholar": "https://scholar.google.com/citations?user=DtsYSK4AAAAJ&hl=en",
+    "GitHub": "https://github.com/kaviru2",
+    "LinkedIn": "https://www.linkedin.com/in/kaviruhapuarachchi/"
+  },
+  "news": [
+    {
+      "when": "Dec 2026",
+      "html": "Finished the GS&#8209;JTI placement at SYNRA and returned to Sri Lanka."
+    },
+    {
+      "when": "Nov 2026",
+      "html": "Paper on distribution-aware execution modeling for concurrent Go programs presented at <em>ICTer 2026</em>."
+    },
+    {
+      "when": "Nov 2026",
+      "html": "New preprint on how AI agent harnesses and runtimes recover from failures in real use; <a href=\"https://zenodo.org/records/24122560\">replication data</a> released."
+    },
+    {
+      "when": "Oct 2026",
+      "html": "Started a GS&#8209;JTI placement at SYNRA in Higashi-Hiroshima, Japan."
+    },
+    {
+      "when": "May 2026",
+      "html": "<a href=\"https://arxiv.org/abs/2605.03409\">RAC</a> released on arXiv, accepted at <em>ACM CAIS 2026</em>."
+    }
+  ],
+  "research_intro": "Agents now take real actions: they book, pay, deploy and edit. When one step fails, the system has to undo or repair what came before. I work on making that recovery explicit, testable and measurable.",
+  "topic_names": {
+    "recovery": "Agent recovery",
+    "concurrency": "Concurrency",
+    "applied": "Applied AI"
+  },
+  "topic_blurbs": {
+    "recovery": "Compensation, rollback and checkpointing for LLM agents; how real agent runtimes handle failure.",
+    "concurrency": "Modeling the execution of concurrent programs, with Go as the test bed.",
+    "applied": "Retrieval-augmented systems for practical decisions, from first aid to industrial reports."
+  },
+  "publications": [
+    {
+      "kind": "peer",
+      "label": "CAIS ’26",
+      "selected": true,
+      "topics": [
+        "recovery"
+      ],
+      "title": "Robust Agent Compensation (RAC): Teaching AI Agents to Compensate",
+      "authors": [
+        "Srinath Perera",
+        "Kaviru Hapuarachchi",
+        "Frank Leymann",
+        "Rania Khalaf"
+      ],
+      "venue": "ACM Conference on AI and Agentic Systems (CAIS), 2026",
+      "links": {
+        "paper": "https://arxiv.org/abs/2605.03409",
+        "code": "https://github.com/wso2-incubator/research-rac"
+      }
+    },
+    {
+      "kind": "peer",
+      "label": "ICTer ’26",
+      "selected": true,
+      "topics": [
+        "concurrency"
+      ],
+      "title": "When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs",
+      "authors": [
+        "Kaviru Hapuarachchi"
+      ],
+      "venue": "ICTer 2026, Springer CCIS (to appear)",
+      "links": {
+        "paper": "https://arxiv.org/abs/2606.17508",
+        "code": "https://github.com/kaviru2/Weave"
+      }
+    },
+    {
+      "kind": "preprint",
+      "label": "Preprint",
+      "selected": true,
+      "topics": [
+        "recovery"
+      ],
+      "title": "Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes",
+      "authors": [
+        "Kaviru Hapuarachchi"
+      ],
+      "venue": "Preprint, 2026",
+      "links": {
+        "data": "https://zenodo.org/records/24122560"
+      }
+    },
+    {
+      "kind": "preprint",
+      "label": "Preprint",
+      "topics": [
+        "recovery"
+      ],
+      "title": "Omo: Giving Continuing AI-Agent Work a Place to Return To",
+      "authors": [
+        "Kaviru Hapuarachchi",
+        "Harrison Edwards"
+      ],
+      "venue": "Preprint, 2026",
+      "links": {
+        "code": "https://github.com/omoresearch/omo-space"
+      }
+    },
+    {
+      "kind": "report",
+      "label": "Report",
+      "topics": [
+        "recovery"
+      ],
+      "title": "Omo Builder: Evidence-Gated Agentic Productization",
+      "authors": [
+        "Kaviru Hapuarachchi",
+        "Harrison Edwards"
+      ],
+      "venue": "Technical report, 2026",
+      "links": {
+        "report": "https://doi.org/10.13140/RG.2.2.29512.89604"
+      }
+    },
+    {
+      "kind": "preprint",
+      "label": "Preprint",
+      "topics": [
+        "applied"
+      ],
+      "title": "Leveraging RAFT to Empower Confident First-Aid Decisions in Emergencies",
+      "authors": [
+        "Kaviru Hapuarachchi",
+        "Shakthi Warnakulasooriya"
+      ],
+      "venue": "Preprint, 2024",
+      "links": {
+        "paper": "https://doi.org/10.13140/RG.2.2.35911.30888"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "when": "Oct–Dec 2026",
+      "org": "SYNRA Inc.",
+      "place": "Higashi-Hiroshima, Japan",
+      "role": "AI / RAG Engineer (GS‑JTI placement)",
+      "text": "Built a retrieval-augmented pipeline that answers customer questions about machine-vibration reports; evaluated self-hosted LLMs for on-device use."
+    },
+    {
+      "when": "2026–",
+      "org": "WSO2 Research",
+      "place": "Colombo",
+      "role": "Research Volunteer",
+      "text": "LLM planning for automated penetration testing, with Srinath Perera and Suranga Seneviratne."
+    },
+    {
+      "when": "2025–26",
+      "org": "WSO2 Research",
+      "place": "Colombo",
+      "role": "Engineering Intern (Research)",
+      "text": "Formalised compensatory rollback for LLM agents and extended REALM-Bench and τ²-Bench with disruption engines."
+    },
+    {
+      "when": "2025–",
+      "org": "PhonicsMaker / Omo.Space",
+      "place": "",
+      "role": "Engineer (part-time)",
+      "text": "Maintain an AI phonics-book service with more than 1,000 paying users."
+    },
+    {
+      "when": "2024–25",
+      "org": "ConvoGrid AI",
+      "place": "",
+      "role": "Conversation Design & Content Strategy Associate (part-time)",
+      "text": "Data annotation and model evaluation."
+    }
+  ],
+  "education": [
+    {
+      "when": "2023–27",
+      "org": "University of Colombo School of Computing",
+      "place": "",
+      "role": "B.Sc. (Hons) in Information Systems",
+      "text": "GPA 3.42/4.0, Director’s List 2023."
+    }
+  ],
+  "service": [
+    "Chairperson, IEEE Computer Society, UCSC (2025/26)",
+    "Founder, The Daily Grind, a peer-learning community of 300+ undergraduates; Best Sustainable Impact Project 2024 (SyscoLABS)",
+    "Global Finalist, IEEE IES Generative AI Challenge 2024 (MediQ)",
+    "Finalist, I Am a Researcher 2024 (ICTER)",
+    "Web Lead, National Olympiad in Informatics 2024"
+  ],
+  "travel_intro": "Places I have been, with the flights that got me there. Click a marker for details, or a trip to zoom in.",
+  "travels": [
+    {
+      "title": "Japan: GS‑JTI placement",
+      "when": "Oct–Dec 2026",
+      "story": "Six weeks at SYNRA in Higashi-Hiroshima, with weekend trips around the Seto Inland Sea.",
+      "places": [
+        {
+          "name": "Higashi-Hiroshima",
+          "country": "Japan",
+          "lat": 34.4027,
+          "lng": 132.7135,
+          "note": "Home base, Hiroshima University area"
+        },
+        {
+          "name": "Okayama",
+          "country": "Japan",
+          "lat": 34.6653,
+          "lng": 133.9357,
+          "note": "Day trip by Shinkansen"
+        },
+        {
+          "name": "Okunoshima (Rabbit Island)",
+          "country": "Japan",
+          "lat": 34.3089,
+          "lng": 132.9939,
+          "note": "Ferry from Tadanoumi"
+        },
+        {
+          "name": "Takehara",
+          "country": "Japan",
+          "lat": 34.3417,
+          "lng": 132.9077,
+          "note": "Old merchant town"
+        },
+        {
+          "name": "Hiroshima",
+          "country": "Japan",
+          "lat": 34.3853,
+          "lng": 132.4553,
+          "note": "Weekend visits; met the Ding lab at Hiroshima University"
+        },
+        {
+          "name": "Tokyo (Haneda)",
+          "country": "Japan",
+          "lat": 35.5494,
+          "lng": 139.7798,
+          "kind": "transit"
+        },
+        {
+          "name": "Singapore (Changi)",
+          "country": "Singapore",
+          "lat": 1.3644,
+          "lng": 103.9915,
+          "kind": "transit"
+        },
+        {
+          "name": "Bangkok (Suvarnabhumi)",
+          "country": "Thailand",
+          "lat": 13.69,
+          "lng": 100.7501,
+          "kind": "transit"
+        }
+      ],
+      "flights": [
+        {
+          "label": "UL308 Colombo → Singapore",
+          "from": [
+            7.1808,
+            79.8841
+          ],
+          "to": [
+            1.3644,
+            103.9915
+          ]
+        },
+        {
+          "label": "JL36 Singapore → Tokyo Haneda",
+          "from": [
+            1.3644,
+            103.9915
+          ],
+          "to": [
+            35.5494,
+            139.7798
+          ]
+        },
+        {
+          "label": "JL255 Tokyo Haneda → Hiroshima",
+          "from": [
+            35.5494,
+            139.7798
+          ],
+          "to": [
+            34.4361,
+            132.9194
+          ]
+        },
+        {
+          "label": "JL266 Hiroshima → Tokyo Haneda",
+          "from": [
+            34.4361,
+            132.9194
+          ],
+          "to": [
+            35.5494,
+            139.7798
+          ]
+        },
+        {
+          "label": "JL33 Tokyo Haneda → Bangkok",
+          "from": [
+            35.5494,
+            139.7798
+          ],
+          "to": [
+            13.69,
+            100.7501
+          ]
+        },
+        {
+          "label": "UL403 Bangkok → Colombo",
+          "from": [
+            13.69,
+            100.7501
+          ],
+          "to": [
+            7.1808,
+            79.8841
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Sri Lanka",
+      "when": "Home",
+      "story": "Based in Colombo.",
+      "places": [
+        {
+          "name": "Colombo",
+          "country": "Sri Lanka",
+          "lat": 6.9022,
+          "lng": 79.8607,
+          "note": "Home, UCSC"
+        }
+      ]
+    }
+  ],
+  "photos": [],
+  "everything": [
+    {
+      "group": "About",
+      "items": [
+        {
+          "title": "Overview",
+          "desc": "Who I am, what I work on, recent news",
+          "href": "../"
+        },
+        {
+          "title": "Experience",
+          "desc": "Work, education, service and awards",
+          "href": "../experience/"
+        }
+      ]
+    },
+    {
+      "group": "Research",
+      "items": [
+        {
+          "title": "Publications",
+          "desc": "Papers, preprints and reports, filterable by topic",
+          "href": "../research/"
+        },
+        {
+          "title": "RAC code",
+          "desc": "Robust Agent Compensation reference implementation",
+          "href": "https://github.com/wso2-incubator/research-rac"
+        },
+        {
+          "title": "Weave",
+          "desc": "Distribution-aware execution modeling for Go",
+          "href": "https://github.com/kaviru2/Weave"
+        },
+        {
+          "title": "Agent recovery dataset",
+          "desc": "Replication data for 50 agent harnesses and runtimes",
+          "href": "https://zenodo.org/records/24122560"
+        }
+      ]
+    },
+    {
+      "group": "Projects",
+      "items": [
+        {
+          "title": "Omo Space",
+          "desc": "AI agents at desks inside Minecraft, with real terminals and web pages",
+          "href": "https://github.com/omoresearch/omo-space"
+        },
+        {
+          "title": "GitHub",
+          "desc": "Everything else I build",
+          "href": "https://github.com/kaviru2"
+        }
+      ]
+    },
+    {
+      "group": "Life",
+      "items": [
+        {
+          "title": "Travels",
+          "desc": "Map of places visited, with real flight routes",
+          "href": "../travels/"
+        }
+      ]
+    }
+  ]
+}
