@@ -3,53 +3,44 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study how AI agents recover when the actions they take in real systems fail.">
+  <meta name="description" content="I work on AI agents that can clean up after themselves.">
   <meta name="author" content="Kaviru Hapuarachchi">
   <title>Kaviru Hapuarachchi</title>
   <link rel="canonical" href="https://kaviru2.github.io/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Kaviru Hapuarachchi">
-  <meta property="og:description" content="I study how AI agents recover when the actions they take in real systems fail.">
+  <meta property="og:description" content="I work on AI agents that can clean up after themselves.">
   <meta property="og:url" content="https://kaviru2.github.io/">
   <meta property="og:type" content="profile">
+  <link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="inner">
-    <a class="brand" href="">Kaviru Hapuarachchi<small>AI agents · failure recovery</small></a>
-    <nav class="tabs" aria-label="Sections"><a href="" aria-current=page>Overview</a><a href="research/">Research</a><a href="experience/">Experience</a><a href="travels/">Travels</a><a href="everything/">Everything</a></nav>
-  </div></header>
-  <div class="wrap">
-    <main id="main">
+  <header class="bar">
+    <a class="who" href=""></a>
+    <nav aria-label="Sections"><a href="" aria-current=page>Overview</a><a href="research/">Research</a><a href="experience/">Experience</a><a href="travels/">Travels</a><a href="everything/">Everything</a></nav>
+  </header>
+  <div class="wrap"><main id="main">
 
-      <section class="hero">
-        <div>
-          <h1>Kaviru Hapuarachchi</h1>
-          <p class="lede">I study how AI agents recover when the actions they take in real systems fail.</p>
-          <p>I’m a final-year undergraduate at the University of Colombo School of Computing (UCSC), graduating in May 2027. My work covers compensation and rollback for LLM agents, testing agents in stateful environments, and what recovery looks like in deployed agent tools.</p><p>I was a research intern at WSO2, where I worked on <a href="https://arxiv.org/abs/2605.03409">RAC</a> with Srinath Perera and Frank Leymann. In late 2026 I spent six weeks in Higashi-Hiroshima, Japan, on a GS&#8209;JTI placement with SYNRA. I plan to start a PhD in late 2027 or early 2028.</p>
-          <ul class="chips"><li><a href="mailto:hapuarachchikaviru@gmail.com">Email</a></li><li><a href="https://scholar.google.com/citations?user=DtsYSK4AAAAJ&amp;hl=en">Google Scholar</a></li><li><a href="https://github.com/kaviru2">GitHub</a></li><li><a href="https://www.linkedin.com/in/kaviruhapuarachchi/">LinkedIn</a></li></ul>
-        </div>
-        <div class="photo" aria-hidden="true">KH</div>
-      </section>
-      <div class="now"><b>Now</b>Back in Colombo after the SYNRA placement in Japan. Finishing my final year at UCSC and preparing PhD applications.</div>
-
-      <h2>At a glance</h2>
-      <div class="cards">
-        <a class="card" href="research/"><div class="k">6</div><div class="t">Papers &amp; reports</div><div class="d">3 peer-reviewed · agent recovery, rollback, concurrency</div><span class="go">Research →</span></a>
-        <a class="card" href="experience/"><div class="k">5</div><div class="t">Roles</div><div class="d">SYNRA (Japan), WSO2 Research, PhonicsMaker</div><span class="go">Experience →</span></a>
-        <a class="card" href="travels/"><div class="k">3</div><div class="t">Countries visited</div><div class="d">47 places on the map</div><span class="go">Travels →</span></a>
+    <section class="hero" style="margin:0">
+      <div>
+        <h1>Kaviru Hapuarachchi</h1>
+        <p class="intro">I work on AI agents that can clean up after themselves. When an agent books, pays or deploys something and a later step fails, the earlier steps have to be undone or repaired. I study how to make that recovery explicit and testable.</p>
+        <p>I'm in my final year at the University of Colombo School of Computing (UCSC), graduating in May 2027. Before this I worked on <a href="https://arxiv.org/abs/2605.03409">RAC</a> at WSO2 Research with Srinath Perera and Frank Leymann, and spent six weeks in Higashi-Hiroshima building a RAG system for SYNRA. I'm applying for PhDs to start in late 2027 or early 2028.</p>
+        <p class="hand">Right now: Back in Colombo, finishing the degree and the Omo camera-ready.</p>
+        <div class="actions"><a class="btn" href="cv/Kaviru_Hapuarachchi_Research_CV.pdf" download>Research CV (PDF)</a><a class="btn alt" href="cv/Kaviru_Hapuarachchi_CV.pdf" download>General CV (PDF)</a></div>
+        <div class="links"><a href="mailto:hapuarachchikaviru@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=DtsYSK4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/kaviru2">GitHub</a><a href="https://www.linkedin.com/in/kaviruhapuarachchi/">LinkedIn</a></div>
       </div>
+      <div class="collage"><figure class="print"><img src="photos/tea-03.jpg" alt="Walking through tea rows in the hill country, Sri Lanka"><figcaption class="cap">Walking through tea rows in the hill country. Sri Lanka</figcaption></figure><figure class="print"><img src="photos/jaffna-library.jpg" alt="Jaffna Public Library at dusk, Jaffna, Sri Lanka"><figcaption class="cap">Jaffna Public Library at dusk. Jaffna, Sri Lanka</figcaption></figure><figure class="print"><img src="photos/me-torii.jpg" alt="Me at the floating torii, Miyajima, Japan"><figcaption class="cap">Me at the floating torii. Miyajima, Japan</figcaption></figure></div>
+    </section>
+    <section class="cols">
+      <div><h2>Lately</h2><ul class="list" style="margin-top:14px"><li><div class="d">Dec 2026</div><em>Omo: Giving Continuing AI-Agent Work a Place to Return To</em> (with Harrison Edwards) accepted at the <a href="https://ide-workshop.github.io/">IDE Workshop</a> at ICSE 2027.</li><li><div class="d">Dec 2026</div>Finished the GS&#8209;JTI placement at SYNRA and returned to Sri Lanka.</li><li><div class="d">Nov 2026</div>Paper on distribution-aware execution modeling for concurrent Go programs presented as a poster at <em>ICTer 2026</em>.</li><li><div class="d">Nov 2026</div>New preprint on how AI agent harnesses and runtimes recover from failures in real use; <a href="https://zenodo.org/records/24122560">replication data</a> released.</li><li><div class="d">Oct 2026</div>Started a GS&#8209;JTI placement at SYNRA in Higashi-Hiroshima, Japan.</li></ul></div>
+      <div><h2>Papers to start with</h2><ul class="list" style="margin-top:14px"><li><div class="t"><a href="https://doi.org/10.1145/3786335.3813141">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</a></div><div class="m"><span class="venue">CAIS ’26</span> · Srinath Perera, <b>Kaviru Hapuarachchi</b>, Frank Leymann, Rania Khalaf</div></li><li><div class="t"><a href="https://arxiv.org/abs/2606.17508">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</a></div><div class="m"><span class="venue">ICTer ’26</span> · <b>Kaviru Hapuarachchi</b></div></li><li><div class="t"><a href="https://github.com/omoresearch/omo-space">Omo: Giving Continuing AI-Agent Work a Place to Return To</a></div><div class="m"><span class="venue">IDE ’27</span> · <b>Kaviru Hapuarachchi</b>, Harrison Edwards</div></li></ul>
+        <a class="more" href="research/">All papers and preprints</a></div>
+    </section>
 
-      <h2>News</h2>
-      <ul class="dated"><li><span class="date">Dec 2026</span><div><em>Omo: Giving Continuing AI-Agent Work a Place to Return To</em> (with Harrison Edwards) accepted at the <a href="https://ide-workshop.github.io/">IDE Workshop</a> at ICSE 2027.</div></li><li><span class="date">Dec 2026</span><div>Finished the GS&#8209;JTI placement at SYNRA and returned to Sri Lanka.</div></li><li><span class="date">Nov 2026</span><div>Paper on distribution-aware execution modeling for concurrent Go programs presented as a poster at <em>ICTer 2026</em>.</div></li><li><span class="date">Nov 2026</span><div>New preprint on how AI agent harnesses and runtimes recover from failures in real use; <a href="https://zenodo.org/records/24122560">replication data</a> released.</div></li><li><span class="date">Oct 2026</span><div>Started a GS&#8209;JTI placement at SYNRA in Higashi-Hiroshima, Japan.</div></li><li><span class="date">May 2026</span><div><a href="https://arxiv.org/abs/2605.03409">RAC</a> released on arXiv, accepted at <em>ACM CAIS 2026</em>.</div></li></ul>
-
-      <h2>Selected work</h2>
-      <ul class="work"><li data-kind="peer" data-topic="recovery"><span class="tag">CAIS ’26</span><span class="title">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</span><br><span class="authors">Srinath Perera, <strong>Kaviru Hapuarachchi</strong>, Frank Leymann, Rania Khalaf</span><br><em>ACM Conference on AI and Agentic Systems (CAIS), 2026</em> <span class="item-links"><a href="https://doi.org/10.1145/3786335.3813141">paper</a><a href="https://arxiv.org/abs/2605.03409">arXiv</a><a href="https://github.com/wso2-incubator/research-rac">code</a></span></li><li data-kind="peer" data-topic="concurrency"><span class="tag">ICTer ’26</span><span class="title">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br><em>ICTer 2026 (poster), Springer CCIS (to appear)</em> <span class="item-links"><a href="https://arxiv.org/abs/2606.17508">paper</a><a href="https://github.com/kaviru2/Weave">code</a></span></li><li data-kind="peer" data-topic="recovery"><span class="tag">IDE ’27</span><span class="title">Omo: Giving Continuing AI-Agent Work a Place to Return To</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong>, Harrison Edwards</span><br><em>IDE Workshop at ICSE 2027, IEEE (to appear)</em> <span class="item-links"><a href="https://github.com/omoresearch/omo-space">code</a></span></li></ul>
-      <p style="margin-top:10px"><a href="research/">All research →</a></p>
-
-    </main>
-    <footer><span>Last updated December 2026</span><span>Plain HTML, no trackers. <a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
-  </div>
+  </main></div>
+  <footer><span>Updated December 2026 · Colombo</span><span><a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
 </body>
 </html>

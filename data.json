@@ -4,10 +4,9 @@
   "tagline": "I study how AI agents recover when the actions they take in real systems fail.",
   "updated": "December 2026",
   "about": [
-    "I’m a final-year undergraduate at the University of Colombo School of Computing (UCSC), graduating in May 2027. My work covers compensation and rollback for LLM agents, testing agents in stateful environments, and what recovery looks like in deployed agent tools.",
-    "I was a research intern at WSO2, where I worked on <a href=\"https://arxiv.org/abs/2605.03409\">RAC</a> with Srinath Perera and Frank Leymann. In late 2026 I spent six weeks in Higashi-Hiroshima, Japan, on a GS&#8209;JTI placement with SYNRA. I plan to start a PhD in late 2027 or early 2028."
+    "I'm in my final year at the University of Colombo School of Computing (UCSC), graduating in May 2027. Before this I worked on <a href=\"https://arxiv.org/abs/2605.03409\">RAC</a> at WSO2 Research with Srinath Perera and Frank Leymann, and spent six weeks in Higashi-Hiroshima building a RAG system for SYNRA. I'm applying for PhDs to start in late 2027 or early 2028."
   ],
-  "now": "Back in Colombo after the SYNRA placement in Japan. Finishing my final year at UCSC and preparing PhD applications.",
+  "now": "Back in Colombo, finishing the degree and the Omo camera-ready.",
   "links": {
     "Email": "mailto:hapuarachchikaviru@gmail.com",
     "Google Scholar": "https://scholar.google.com/citations?user=DtsYSK4AAAAJ&hl=en",
@@ -209,7 +208,7 @@
     "Finalist, I Am a Researcher 2024 (ICTER)",
     "Web Lead, National Olympiad in Informatics 2024"
   ],
-  "travel_intro": "Places I have been. Click a marker for details, or a trip to zoom in.",
+  "travel_intro": "Places I have actually been. Scroll or pinch on the map to zoom; numbers open up as you get closer.",
   "travels": [
     {
       "title": "Japan: GS‑JTI placement",
@@ -537,7 +536,263 @@
       ]
     }
   ],
-  "photos": [],
+  "photos": [
+    {
+      "src": "photos/tea-03.jpg",
+      "alt": "Walking through tea rows in the hill country, Sri Lanka",
+      "caption": "Walking through tea rows in the hill country. Sri Lanka"
+    },
+    {
+      "src": "photos/jaffna-library.jpg",
+      "alt": "Jaffna Public Library at dusk, Jaffna, Sri Lanka",
+      "caption": "Jaffna Public Library at dusk. Jaffna, Sri Lanka"
+    },
+    {
+      "src": "photos/me-torii.jpg",
+      "alt": "Me at the floating torii, Miyajima, Japan",
+      "caption": "Me at the floating torii. Miyajima, Japan"
+    },
+    {
+      "src": "photos/miyajima-torii.jpg",
+      "alt": "The floating torii at Miyajima, seen from the shore, Miyajima, Japan",
+      "caption": "The floating torii at Miyajima, seen from the shore. Miyajima, Japan"
+    },
+    {
+      "src": "photos/hh-sunset.jpg",
+      "alt": "Sunset over the hills, Hiroshima, Japan",
+      "caption": "Sunset over the hills. Hiroshima, Japan"
+    },
+    {
+      "src": "photos/east-forest.jpg",
+      "alt": "Forest rolling out to blue ridges, East coast road, Sri Lanka",
+      "caption": "Forest rolling out to blue ridges. East coast road, Sri Lanka"
+    },
+    {
+      "src": "photos/anuradhapura-stupa.jpg",
+      "alt": "A white stupa, Anuradhapura, Sri Lanka",
+      "caption": "A white stupa. Anuradhapura, Sri Lanka"
+    },
+    {
+      "src": "photos/okayama-tram.jpg",
+      "alt": "A tram crossing, Okayama, Japan",
+      "caption": "A tram crossing. Okayama, Japan"
+    },
+    {
+      "src": "photos/sl-waterfall-cliff.jpg",
+      "alt": "A tiered waterfall in the hills, Sri Lanka",
+      "caption": "A tiered waterfall in the hills. Sri Lanka"
+    },
+    {
+      "src": "photos/east-river.jpg",
+      "alt": "A rocky river under old trees, Kataragama, Sri Lanka",
+      "caption": "A rocky river under old trees. Kataragama, Sri Lanka"
+    },
+    {
+      "src": "photos/aut-07.jpg",
+      "alt": "A bare tree against the evening sky, Japan",
+      "caption": "A bare tree against the evening sky. Japan"
+    },
+    {
+      "src": "photos/mtn-05.jpg",
+      "alt": "On a pine ridge above the hills, Sri Lanka",
+      "caption": "On a pine ridge above the hills. Sri Lanka"
+    },
+    {
+      "src": "photos/ne-postoffice.jpg",
+      "alt": "The old post office, Nuwara Eliya, Sri Lanka",
+      "caption": "The old post office. Nuwara Eliya, Sri Lanka"
+    },
+    {
+      "src": "photos/east-kovil.jpg",
+      "alt": "A painted kovil tower, with a peacock on the wall, Kataragama, Sri Lanka",
+      "caption": "A painted kovil tower, with a peacock on the wall. Kataragama, Sri Lanka"
+    },
+    {
+      "src": "photos/food-02.jpg",
+      "alt": "Agedashi tofu, Japan",
+      "caption": "Agedashi tofu. Japan"
+    },
+    {
+      "src": "photos/jaffna-sunset.jpg",
+      "alt": "Sunset over the lagoon, Jaffna, Sri Lanka",
+      "caption": "Sunset over the lagoon. Jaffna, Sri Lanka"
+    },
+    {
+      "src": "photos/miyajima-shrine.jpg",
+      "alt": "Shrine eaves at Itsukushima, Miyajima, Japan",
+      "caption": "Shrine eaves at Itsukushima. Miyajima, Japan"
+    },
+    {
+      "src": "photos/east-beach.jpg",
+      "alt": "Waves on a grey morning, East coast, Sri Lanka",
+      "caption": "Waves on a grey morning. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/tea-01.jpg",
+      "alt": "Morning sun over the hill-country valleys, Sri Lanka",
+      "caption": "Morning sun over the hill-country valleys. Sri Lanka"
+    },
+    {
+      "src": "photos/wf-02.jpg",
+      "alt": "A river weir below a pagoda in autumn, Japan",
+      "caption": "A river weir below a pagoda in autumn. Japan"
+    },
+    {
+      "src": "photos/tmp-02.jpg",
+      "alt": "A temple gopuram with an elephant statue, Sri Lanka",
+      "caption": "A temple gopuram with an elephant statue. Sri Lanka"
+    },
+    {
+      "src": "photos/east-paddy.jpg",
+      "alt": "Paddy fields under a monsoon sky, East coast, Sri Lanka",
+      "caption": "Paddy fields under a monsoon sky. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/hh-okonomiyaki.jpg",
+      "alt": "Hiroshima-style okonomiyaki, Hiroshima, Japan",
+      "caption": "Hiroshima-style okonomiyaki. Hiroshima, Japan"
+    },
+    {
+      "src": "photos/sun-04.jpg",
+      "alt": "Sunset over the palms, Sri Lanka",
+      "caption": "Sunset over the palms. Sri Lanka"
+    },
+    {
+      "src": "photos/lake-03.jpg",
+      "alt": "A long pier into the Seto Inland Sea, Hiroshima, Japan",
+      "caption": "A long pier into the Seto Inland Sea. Hiroshima, Japan"
+    },
+    {
+      "src": "photos/east-bridge.jpg",
+      "alt": "A long bridge under a cloud bank, East coast, Sri Lanka",
+      "caption": "A long bridge under a cloud bank. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/city-04.jpg",
+      "alt": "Traffic below the Lotus Tower, Colombo, Sri Lanka",
+      "caption": "Traffic below the Lotus Tower. Colombo, Sri Lanka"
+    },
+    {
+      "src": "photos/aut-02.jpg",
+      "alt": "Autumn colour along a cycle path, Japan",
+      "caption": "Autumn colour along a cycle path. Japan"
+    },
+    {
+      "src": "photos/sl-waterfall-tall.jpg",
+      "alt": "A thin waterfall down a dark cliff, Sri Lanka",
+      "caption": "A thin waterfall down a dark cliff. Sri Lanka"
+    },
+    {
+      "src": "photos/east-rock.jpg",
+      "alt": "A rock outcrop through the trees, East coast, Sri Lanka",
+      "caption": "A rock outcrop through the trees. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/tmp-03.jpg",
+      "alt": "The Temple of the Tooth, Kandy, Sri Lanka",
+      "caption": "The Temple of the Tooth. Kandy, Sri Lanka"
+    },
+    {
+      "src": "photos/wf-03.jpg",
+      "alt": "A river through town in autumn, Japan",
+      "caption": "A river through town in autumn. Japan"
+    },
+    {
+      "src": "photos/mtn-04.jpg",
+      "alt": "Fog over forested hills, Japan",
+      "caption": "Fog over forested hills. Japan"
+    },
+    {
+      "src": "photos/east-road.jpg",
+      "alt": "An empty road under cirrus, East coast, Sri Lanka",
+      "caption": "An empty road under cirrus. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/food-03.jpg",
+      "alt": "A salmon bowl with gyoza and miso, Japan",
+      "caption": "A salmon bowl with gyoza and miso. Japan"
+    },
+    {
+      "src": "photos/sl-hills-falls.jpg",
+      "alt": "Tea hills and a distant waterfall, Sri Lanka",
+      "caption": "Tea hills and a distant waterfall. Sri Lanka"
+    },
+    {
+      "src": "photos/aut-01.jpg",
+      "alt": "A red maple by the roadside, Japan",
+      "caption": "A red maple by the roadside. Japan"
+    },
+    {
+      "src": "photos/east-clocktower.jpg",
+      "alt": "A town clock tower and flags, East coast, Sri Lanka",
+      "caption": "A town clock tower and flags. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/city-05.jpg",
+      "alt": "A city street in the evening, Sri Lanka",
+      "caption": "A city street in the evening. Sri Lanka"
+    },
+    {
+      "src": "photos/hike-02.jpg",
+      "alt": "Old stone steps in the woods, Hiroshima, Japan",
+      "caption": "Old stone steps in the woods. Hiroshima, Japan"
+    },
+    {
+      "src": "photos/sun-03.jpg",
+      "alt": "Storm clouds over the paddy fields at sunset, Sri Lanka",
+      "caption": "Storm clouds over the paddy fields at sunset. Sri Lanka"
+    },
+    {
+      "src": "photos/east-arch.jpg",
+      "alt": "An old arched gateway, East coast, Sri Lanka",
+      "caption": "An old arched gateway. East coast, Sri Lanka"
+    },
+    {
+      "src": "photos/lake-02.jpg",
+      "alt": "Islands across the water on a grey day, Hiroshima, Japan",
+      "caption": "Islands across the water on a grey day. Hiroshima, Japan"
+    },
+    {
+      "src": "photos/aut-03.jpg",
+      "alt": "Maples across an open park, Japan",
+      "caption": "Maples across an open park. Japan"
+    },
+    {
+      "src": "photos/tmp-05.jpg",
+      "alt": "Pines on the way up, Miyajima, Japan",
+      "caption": "Pines on the way up. Miyajima, Japan"
+    },
+    {
+      "src": "photos/aut-08.jpg",
+      "alt": "Low sun through autumn trees, Japan",
+      "caption": "Low sun through autumn trees. Japan"
+    },
+    {
+      "src": "photos/city-03.jpg",
+      "alt": "A tree-lined street, Japan",
+      "caption": "A tree-lined street. Japan"
+    },
+    {
+      "src": "photos/sun-06.jpg",
+      "alt": "Sunset over a pond, Sri Lanka",
+      "caption": "Sunset over a pond. Sri Lanka"
+    },
+    {
+      "src": "photos/aut-05.jpg",
+      "alt": "Red and yellow maple leaves, Japan",
+      "caption": "Red and yellow maple leaves. Japan"
+    },
+    {
+      "src": "photos/aut-06.jpg",
+      "alt": "A leaf-covered path, Japan",
+      "caption": "A leaf-covered path. Japan"
+    },
+    {
+      "src": "photos/wf-05.jpg",
+      "alt": "A garden pond with a small waterfall, Japan",
+      "caption": "A garden pond with a small waterfall. Japan"
+    }
+  ],
   "everything": [
     {
       "group": "About",
@@ -604,5 +859,17 @@
         }
       ]
     }
-  ]
+  ],
+  "intro": "I work on AI agents that can clean up after themselves. When an agent books, pays or deploys something and a later step fails, the earlier steps have to be undone or repaired. I study how to make that recovery explicit and testable.",
+  "cv": [
+    {
+      "label": "Research CV",
+      "file": "cv/Kaviru_Hapuarachchi_Research_CV.pdf"
+    },
+    {
+      "label": "General CV",
+      "file": "cv/Kaviru_Hapuarachchi_CV.pdf"
+    }
+  ],
+  "cv_updated": "November 2026"
 }

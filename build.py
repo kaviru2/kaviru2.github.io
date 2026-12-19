@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the static pages from data.json. No dependencies: `python3 build.py`."""
 import json
+import re
 from pathlib import Path
 from html import escape as e
 
@@ -8,42 +9,45 @@ ROOT = Path(__file__).parent
 D = json.loads((ROOT / "data.json").read_text())
 TABS = [("", "Overview"), ("research/", "Research"), ("experience/", "Experience"),
         ("travels/", "Travels"), ("everything/", "Everything")]
+DESC = D["intro"].split(". ")[0] + "."
+
+MAPLIBRE_CSS = ('<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" '
+                'integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">')
+MAPLIBRE_JS = ('<script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" '
+               'integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>')
 
 
 def page(slug, title, body, extra_head="", extra_tail=""):
-    depth = slug.count("/")
-    up = "../" * depth
-    tabs = "".join(
-        f'<a href="{up}{s}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in TABS)
+    up = "../" * slug.count("/")
+    tabs = "".join(f'<a href="{up}{s}"{" aria-current=page" if s == slug else ""}>{n}</a>' for s, n in TABS)
     full = f"{title} · {D['name']}" if slug else D["name"]
     html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{e(D['tagline'])}">
+  <meta name="description" content="{e(DESC)}">
   <meta name="author" content="{e(D['name'])}">
   <title>{e(full)}</title>
   <link rel="canonical" href="https://kaviru2.github.io/{slug}">
   <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="{e(full)}">
-  <meta property="og:description" content="{e(D['tagline'])}">
+  <meta property="og:description" content="{e(DESC)}">
   <meta property="og:url" content="https://kaviru2.github.io/{slug}">
   <meta property="og:type" content="profile">
+  <link rel="preload" href="{up}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}styles.css">{extra_head}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="inner">
-    <a class="brand" href="{up}">{e(D['name'])}<small>{e(D['role_short'])}</small></a>
-    <nav class="tabs" aria-label="Sections">{tabs}</nav>
-  </div></header>
-  <div class="wrap">
-    <main id="main">
+  <header class="bar">
+    <a class="who" href="{up}">{e(D['name']) if slug else ''}</a>
+    <nav aria-label="Sections">{tabs}</nav>
+  </header>
+  <div class="wrap"><main id="main">
 {body}
-    </main>
-    <footer><span>Last updated {e(D['updated'])}</span><span>Plain HTML, no trackers. <a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
-  </div>{extra_tail}
+  </main></div>
+  <footer><span>Updated {e(D['updated'])} · Colombo</span><span><a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>{extra_tail}
 </body>
 </html>
 """
@@ -52,163 +56,186 @@ def page(slug, title, body, extra_head="", extra_tail=""):
     out.write_text(html)
 
 
-def pub_li(p):
-    authors = ", ".join(f"<strong>{e(a)}</strong>" if a == D["name"] else e(a) for a in p["authors"])
-    links = "".join(f'<a href="{e(u)}">{e(k)}</a>' for k, u in p["links"].items())
-    return (f'<li data-kind="{p["kind"]}" data-topic="{" ".join(p["topics"])}">'
-            f'<span class="tag">{e(p["label"])}</span><span class="title">{e(p["title"])}</span><br>'
-            f'<span class="authors">{authors}</span><br><em>{e(p["venue"])}</em> '
-            f'<span class="item-links">{links}</span></li>')
+def year(p):
+    ys = re.findall(r"20\d\d", p["venue"])
+    return max(ys) if ys else ""
 
 
-def dated(items):
-    rows = []
-    for it in items:
-        head = f"<strong>{e(it['org'])}</strong>" + (f", {e(it['place'])}" if it.get("place") else "")
-        rows.append(f'<li><span class="date">{e(it["when"])}</span><div>{head}<br>'
-                    f'<span class="desc">{e(it["role"])}. {e(it["text"])}</span></div></li>')
-    return '<ul class="dated">' + "".join(rows) + "</ul>"
+def authors(p):
+    return ", ".join(f"<b>{e(a)}</b>" if a == D["name"] else e(a) for a in p["authors"])
 
 
-# ---------- Overview ----------
+def ext(links):
+    return "".join(f'<a href="{e(u)}">{e(k)}</a>' for k, u in links.items())
+
+
+def cv_buttons(up, first_alt=False):
+    out = []
+    for i, c in enumerate(D["cv"]):
+        cls = "btn" if (i == 0 and not first_alt) else "btn alt"
+        out.append(f'<a class="{cls}" href="{up}{e(c["file"])}" download>{e(c["label"])} (PDF)</a>')
+    return "".join(out)
+
+
+def map_script(trips, el, interactive, link=None):
+    """MapLibre + OpenFreeMap, English labels, clustered points."""
+    return f"""
+  {MAPLIBRE_JS}
+  <script>
+  (()=>{{
+  const TRIPS={json.dumps(trips)}, INTERACTIVE={str(interactive).lower()};
+  const feats=[];TRIPS.forEach((t,i)=>t.places.forEach(p=>feats.push({{type:'Feature',geometry:{{type:'Point',coordinates:[p.lng,p.lat]}},properties:{{name:p.name,trip:i,title:t.title,when:t.when,note:p.note||''}}}})));
+  const bounds=fs=>{{const b=new maplibregl.LngLatBounds();fs.forEach(f=>b.extend(f.geometry.coordinates));return b;}};
+  const map=new maplibregl.Map({{container:'{el}',style:'https://tiles.openfreemap.org/styles/positron',bounds:bounds(feats),fitBoundsOptions:{{padding:INTERACTIVE?50:28}},interactive:INTERACTIVE,dragRotate:false,pitchWithRotate:false,attributionControl:{{compact:true}}}});
+  if(INTERACTIVE){{map.touchZoomRotate.disableRotation();map.addControl(new maplibregl.NavigationControl({{showCompass:false}}),'top-right');map.addControl(new maplibregl.FullscreenControl(),'top-right');}}
+  map.on('load',()=>{{
+    map.getStyle().layers.forEach(l=>{{if(l.layout&&l.layout['text-field'])map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name_en'],['get','name']]);}});
+    map.addSource('pl',{{type:'geojson',data:{{type:'FeatureCollection',features:feats}},cluster:true,clusterRadius:34,clusterMaxZoom:7}});
+    map.addLayer({{id:'cl',type:'circle',source:'pl',filter:['has','point_count'],paint:{{'circle-color':'#2f5d50','circle-radius':['step',['get','point_count'],12,5,16,15,21],'circle-stroke-color':'#fdfcf8','circle-stroke-width':2}}}});
+    map.addLayer({{id:'cn',type:'symbol',source:'pl',filter:['has','point_count'],layout:{{'text-field':['get','point_count_abbreviated'],'text-size':12,'text-font':['Noto Sans Bold']}},paint:{{'text-color':'#fff'}}}});
+    map.addLayer({{id:'pt',type:'circle',source:'pl',filter:['!',['has','point_count']],paint:{{'circle-color':'#a8701c','circle-radius':5.5,'circle-stroke-color':'#fff','circle-stroke-width':2}}}});
+    map.addLayer({{id:'lb',type:'symbol',source:'pl',filter:['!',['has','point_count']],minzoom:7,layout:{{'text-field':['get','name'],'text-size':12,'text-offset':[0,1],'text-anchor':'top','text-optional':true,'text-font':['Noto Sans Regular']}},paint:{{'text-color':'#5c3d0e','text-halo-color':'#fff','text-halo-width':1.5}}}});
+    if(!INTERACTIVE) return;
+    map.on('click','cl',async ev=>{{const f=ev.features[0];const z=await map.getSource('pl').getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({{center:f.geometry.coordinates,zoom:z+0.5}});}});
+    map.on('click','pt',ev=>{{const p=ev.features[0].properties;const d=document.createElement('div');const b=document.createElement('b');b.textContent=p.name;d.append(b,document.createElement('br'),p.title+' · '+p.when);if(p.note){{d.append(document.createElement('br'),p.note);}}new maplibregl.Popup({{offset:10}}).setLngLat(ev.features[0].geometry.coordinates).setDOMContent(d).addTo(map);}});
+    ['cl','pt'].forEach(id=>{{map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='');}});
+  }});
+  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',ev=>{{ev.preventDefault();map.fitBounds(bounds(feats.filter(f=>f.properties.trip==+a.dataset.focus)),{{padding:60,maxZoom:10}});document.getElementById('{el}').scrollIntoView({{behavior:'smooth',block:'center'}});}}));
+  window.tripMap=map;
+  }})();
+  </script>"""
+
+
 pubs = D["publications"]
 trips = D["travels"]
-countries = sorted({p["country"] for t in trips for p in t["places"] if p.get("kind") != "transit"})
-places = [p for t in trips for p in t["places"] if p.get("kind") != "transit"]
-links = "".join(f'<li><a href="{e(u)}">{e(k)}</a></li>' for k, u in D["links"].items())
-news = "".join(f'<li><span class="date">{e(n["when"])}</span><div>{n["html"]}</div></li>' for n in D["news"])
-peer = sum(p["kind"] == "peer" for p in pubs)
+places = [p for t in trips for p in t["places"]]
+countries = sorted({p["country"] for p in places})
+photos = D.get("photos") or []
+links_html = "".join(f'<a href="{e(u)}">{e(k)}</a>' for k, u in D["links"].items())
+
+# ---------- Overview ----------
+if len(photos) >= 3:
+    right = '<div class="collage">' + "".join(
+        f'<figure class="print"><img src="{e(g["src"])}" alt="{e(g["alt"])}"><figcaption class="cap">{e(g["caption"])}</figcaption></figure>'
+        for g in photos[:3]) + "</div>"
+    ov_head, ov_tail = "", ""
+else:
+    right = (f'<a class="print" href="travels/" aria-label="Open the travel map"><div id="minimap"></div>'
+             f'<div class="cap">{len(countries)} countries, {len(places)} places so far</div></a>')
+    ov_head, ov_tail = "\n  " + MAPLIBRE_CSS, map_script(trips, "minimap", False)
+
+news = "".join(f'<li><div class="d">{e(n["when"])}</div>{n["html"]}</li>' for n in D["news"][:5])
+selected = "".join(
+    f'<li><div class="t"><a href="{e(next(iter(p["links"].values()), "research/"))}">{e(p["title"])}</a></div>'
+    f'<div class="m"><span class="venue">{e(p["label"])}</span> · {authors(p)}</div></li>'
+    for p in pubs if p.get("selected"))
 overview = f"""
-      <section class="hero">
-        <div>
-          <h1>{e(D['name'])}</h1>
-          <p class="lede">{e(D['tagline'])}</p>
-          {''.join(f'<p>{x}</p>' for x in D['about'])}
-          <ul class="chips">{links}</ul>
-        </div>
-        <div class="photo" aria-hidden="true">KH</div>
-      </section>
-      <div class="now"><b>Now</b>{D['now']}</div>
-
-      <h2>At a glance</h2>
-      <div class="cards">
-        <a class="card" href="research/"><div class="k">{len(pubs)}</div><div class="t">Papers &amp; reports</div><div class="d">{peer} peer-reviewed · agent recovery, rollback, concurrency</div><span class="go">Research →</span></a>
-        <a class="card" href="experience/"><div class="k">{len(D['experience'])}</div><div class="t">Roles</div><div class="d">SYNRA (Japan), WSO2 Research, PhonicsMaker</div><span class="go">Experience →</span></a>
-        <a class="card" href="travels/"><div class="k">{len(countries)}</div><div class="t">Countries visited</div><div class="d">{len(places)} places on the map</div><span class="go">Travels →</span></a>
+    <section class="hero" style="margin:0">
+      <div>
+        <h1>{e(D['name'])}</h1>
+        <p class="intro">{e(D['intro'])}</p>
+        {''.join(f'<p>{x}</p>' for x in D['about'])}
+        <p class="hand">Right now: {e(D['now'])}</p>
+        <div class="actions">{cv_buttons('')}</div>
+        <div class="links">{links_html}</div>
       </div>
-
-      <h2>News</h2>
-      <ul class="dated">{news}</ul>
-
-      <h2>Selected work</h2>
-      <ul class="work">{''.join(pub_li(p) for p in pubs if p.get('selected'))}</ul>
-      <p style="margin-top:10px"><a href="research/">All research →</a></p>
+      {right}
+    </section>
+    <section class="cols">
+      <div><h2>Lately</h2><ul class="list" style="margin-top:14px">{news}</ul></div>
+      <div><h2>Papers to start with</h2><ul class="list" style="margin-top:14px">{selected}</ul>
+        <a class="more" href="research/">All papers and preprints</a></div>
+    </section>
 """
-page("", "Overview", overview)
+page("", "Overview", overview, extra_head=ov_head, extra_tail=ov_tail)
 
 # ---------- Research ----------
 topics = sorted({t for p in pubs for t in p["topics"]})
 btns = '<button type="button" aria-pressed="true" data-f="all">All</button>' + "".join(
     f'<button type="button" aria-pressed="false" data-f="{t}">{e(D["topic_names"][t])}</button>' for t in topics)
+
+
+def pub_row(p):
+    return (f'<li data-topic="{" ".join(p["topics"])}"><div class="yr">{year(p)}</div><div>'
+            f'<div class="t">{e(p["title"])}</div><div class="m">{authors(p)}</div>'
+            f'<div class="m"><span class="venue">{e(p["venue"])}</span></div><div class="ext">{ext(p["links"])}</div></div></li>')
+
+
 research = f"""
-      <h1>Research</h1>
-      <p class="lede">{e(D['research_intro'])}</p>
-      <div class="cards">{''.join(f'<div class="card"><div class="t">{e(D["topic_names"][t])}</div><div class="d">{e(D["topic_blurbs"][t])}</div></div>' for t in topics)}</div>
-      <h2>Publications</h2>
-      <div class="filters" role="group" aria-label="Filter by topic">{btns}</div>
-      <p class="sub">Peer-reviewed</p>
-      <ul class="work" data-list>{''.join(pub_li(p) for p in pubs if p['kind'] == 'peer')}</ul>
-      <p class="sub">Preprints and reports</p>
-      <ul class="work" data-list>{''.join(pub_li(p) for p in pubs if p['kind'] != 'peer')}</ul>
+    <div class="page-head"><h1>Research</h1><p>{e(D['research_intro'])}</p></div>
+    <div class="topics">{''.join(f'<div><h3>{e(D["topic_names"][t])}</h3><p>{e(D["topic_blurbs"][t])}</p></div>' for t in topics)}</div>
+    <section>
+      <h2>Papers</h2>
+      <div class="filter" role="group" aria-label="Filter by topic" style="margin-top:12px">{btns}</div>
+      <div class="group-title">Peer-reviewed</div>
+      <ul class="list pubs" data-list>{''.join(pub_row(p) for p in pubs if p['kind'] == 'peer')}</ul>
+      <div class="group-title">Preprints and reports</div>
+      <ul class="list pubs" data-list>{''.join(pub_row(p) for p in pubs if p['kind'] != 'peer')}</ul>
+    </section>
 """
 filter_js = """
   <script>
-  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const f=b.dataset.f;
     document.querySelectorAll('[data-list] li').forEach(li=>{li.hidden=!(f==='all'||li.dataset.topic.split(' ').includes(f));});
   }));
   </script>"""
 page("research/", "Research", research, extra_tail=filter_js)
 
+
 # ---------- Experience ----------
-service = "".join(f"<li>{e(s)}</li>" for s in D["service"])
+def timeline(items):
+    return '<ul class="list timeline">' + "".join(
+        f'<li><div class="d">{e(it["when"])}</div><div><span class="org">{e(it["org"])}</span>'
+        + (f', {e(it["place"])}' if it.get("place") else "")
+        + f'<div class="role">{e(it["role"])}</div><div class="m">{e(it["text"])}</div></div></li>' for it in items) + "</ul>"
+
+
 experience = f"""
-      <h1>Experience</h1>
-      <p class="lede">Industry research, engineering, and community work.</p>
-      <h2>Work</h2>
-      {dated(D['experience'])}
-      <h2>Education</h2>
-      {dated(D['education'])}
-      <h2>Service and awards</h2>
-      <ul class="plain">{service}</ul>
+    <div class="page-head"><h1>Experience</h1><p>Research and engineering work, study, and the communities I've helped run.</p>
+      <div class="actions">{cv_buttons('../')}</div>
+      <p style="font-size:14px;color:var(--soft);margin-top:10px">The research CV leads with papers; the general CV leads with engineering work. Both updated {e(D['cv_updated'])}.</p>
+    </div>
+    <section><h2>Work</h2><div style="margin-top:14px">{timeline(D['experience'])}</div></section>
+    <section><h2>Education</h2><div style="margin-top:14px">{timeline(D['education'])}</div></section>
+    <section><h2>Service and awards</h2><ul class="plain" style="margin-top:14px">{''.join(f'<li>{e(s)}</li>' for s in D['service'])}</ul></section>
 """
 page("experience/", "Experience", experience)
 
 # ---------- Travels ----------
-trip_cards = []
-for i, t in enumerate(trips):
-    pl = "".join(f"<li>{e(p['name'])}" + (f" <span class='desc'>· {e(p['note'])}</span>" if p.get("note") else "") + "</li>" for p in t["places"])
-    trip_cards.append(f'<article class="trip" data-trip="{i}"><h3>{e(t["title"])}</h3>'
-                      f'<div class="when">{e(t["when"])}</div><p style="margin:6px 0 0">{e(t["story"])}</p><ul>{pl}</ul>'
-                      f'<p style="margin:8px 0 0"><a href="#map" data-focus="{i}">Show on map</a></p></article>')
-gallery = D.get("photos") or []
-gal_html = ('<div class="gallery">' + "".join(
-    f'<figure><img loading="lazy" src="../{e(g["src"])}" alt="{e(g["alt"])}"><figcaption>{e(g["caption"])}</figcaption></figure>' for g in gallery) + "</div>"
-            ) if gallery else '<div class="empty">Photos coming soon.</div>'
+trip_html = "".join(
+    f'<div class="trip"><h3>{e(t["title"])}</h3><div class="when">{e(t["when"])}</div><p>{e(t["story"])}</p>'
+    f'<div class="places">{e(", ".join(p["name"] for p in t["places"]))}</div>'
+    f'<a class="more" href="#map" data-focus="{i}">Show on the map</a></div>'
+    for i, t in enumerate(trips))
+gal = ('<div class="gallery">' + "".join(
+    f'<figure class="print"><img loading="lazy" src="../{e(g["src"])}" alt="{e(g["alt"])}"><figcaption class="cap">{e(g["caption"].rsplit(". ",1)[0])}<small>{e(g["caption"].rsplit(". ",1)[-1]).replace("Sri Lanka","Sri&nbsp;Lanka")}</small></figcaption></figure>'
+    for g in photos) + "</div>") if photos else '<p class="waiting">Photos are on their way.</p>'
 travels = f"""
-      <h1>Travels</h1>
-      <p class="lede">{e(D['travel_intro'])}</p>
-      <div class="cards" style="margin-bottom:14px">
-        <div class="card"><div class="k">{len(countries)}</div><div class="d">countries: {e(', '.join(countries))}</div></div>
-        <div class="card"><div class="k">{len(places)}</div><div class="d">places visited</div></div>
-      </div>
-      <div id="map" role="region" aria-label="Map of places visited"></div>
-      <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Visited</span><span>Scroll or pinch to zoom · click a number to expand</span></div>
-      <h2>Trips</h2>
-      {''.join(trip_cards)}
-      <h2>Photos</h2>
-      {gal_html}
+    <div class="page-head"><h1>Travels</h1><p>{e(D['travel_intro'])}</p>
+      <p class="hand">{len(countries)} countries ({e(', '.join(countries))}), {len(places)} places so far.</p></div>
+    <div id="map" role="region" aria-label="Map of places visited"></div>
+    <div class="map-note"><span>Click a green number to open it up, or an orange dot for the place.</span><a href="#" id="reset">Show everything</a></div>
+    <section><h2>Trips</h2><div class="trips" style="margin-top:14px">{trip_html}</div></section>
+    <section><h2>Photos</h2><div style="margin-top:14px">{gal}</div></section>
 """
-leaflet_head = """
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">"""
-map_js = """
-  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
-  <script>
-  const TRIPS=%s;
-  const feats=[];TRIPS.forEach((t,i)=>t.places.forEach(p=>feats.push({type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{name:p.name,trip:i,title:t.title,when:t.when,note:p.note||''}})));
-  function bounds(fs){const b=new maplibregl.LngLatBounds();fs.forEach(f=>b.extend(f.geometry.coordinates));return b;}
-  const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',bounds:bounds(feats),fitBoundsOptions:{padding:40},scrollZoom:true,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
-  map.touchZoomRotate.disableRotation();
-  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
-  map.addControl(new maplibregl.FullscreenControl(),'top-right');
-  map.on('load',()=>{
-    map.getStyle().layers.forEach(l=>{if(l.layout&&l.layout['text-field'])map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name_en'],['get','name']]);});
-    map.addSource('pl',{type:'geojson',data:{type:'FeatureCollection',features:feats},cluster:true,clusterRadius:36,clusterMaxZoom:7});
-    map.addLayer({id:'cl',type:'circle',source:'pl',filter:['has','point_count'],paint:{'circle-color':'#c2410c','circle-opacity':.9,'circle-radius':['step',['get','point_count'],13,5,17,15,22],'circle-stroke-color':'#fff','circle-stroke-width':2}});
-    map.addLayer({id:'cn',type:'symbol',source:'pl',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-size':12,'text-font':['Noto Sans Bold']},paint:{'text-color':'#fff'}});
-    map.addLayer({id:'pt',type:'circle',source:'pl',filter:['!',['has','point_count']],paint:{'circle-color':'#c2410c','circle-radius':6,'circle-stroke-color':'#fff','circle-stroke-width':2}});
-    map.addLayer({id:'lb',type:'symbol',source:'pl',filter:['!',['has','point_count']],minzoom:6,layout:{'text-field':['get','name'],'text-size':12,'text-offset':[0,1.1],'text-anchor':'top','text-font':['Noto Sans Regular']},paint:{'text-color':'#7c2d12','text-halo-color':'#fff','text-halo-width':1.5}});
-    map.on('click','cl',async e=>{const f=e.features[0];const z=await map.getSource('pl').getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+0.5});});
-    map.on('click','pt',e=>{const p=e.features[0].properties;new maplibregl.Popup({offset:10}).setLngLat(e.features[0].geometry.coordinates).setHTML('<b>'+p.name+'</b><br>'+p.title+' · '+p.when+(p.note?'<br>'+p.note:'')).addTo(map);});
-    ['cl','pt'].forEach(id=>{map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='');});
-  });
-  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>{map.fitBounds(bounds(feats.filter(f=>f.properties.trip==+a.dataset.focus)),{padding:50,maxZoom:10});document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});}));
-  </script>""" % json.dumps(trips)
-page("travels/", "Travels", travels, extra_head=leaflet_head, extra_tail=map_js)
+reset_js = "\n  <script>document.getElementById('reset').addEventListener('click',ev=>{ev.preventDefault();const b=new maplibregl.LngLatBounds();" \
+           + json.dumps([[p["lng"], p["lat"]] for p in places]) + ".forEach(c=>b.extend(c));tripMap.fitBounds(b,{padding:50});});</script>"
+page("travels/", "Travels", travels, extra_head="\n  " + MAPLIBRE_CSS, extra_tail=map_script(trips, "map", True) + reset_js)
 
 # ---------- Everything ----------
-groups_html = ""
-for g in D["everything"]:
-    cards = "".join(f'<a class="card" href="{e(c["href"])}"><div class="t">{e(c["title"])}</div><div class="d">{e(c["desc"])}</div></a>' for c in g["items"])
-    groups_html += f'<h2>{e(g["group"])}</h2><div class="cards">{cards}</div>'
+groups = [dict(group=g["group"], items=list(g["items"])) for g in D["everything"]]
+groups[0]["items"] += [{"title": c["label"], "desc": "PDF, updated " + D["cv_updated"], "href": "../" + c["file"]} for c in D["cv"]]
+index = "".join(
+    f'<div><h2>{e(g["group"])}</h2><ul style="margin-top:12px">'
+    + "".join(f'<li><a href="{e(c["href"])}">{e(c["title"])}</a><span>{e(c["desc"])}</span></li>' for c in g["items"])
+    + "</ul></div>" for g in groups)
 page("everything/", "Everything", f"""
-      <h1>Everything</h1>
-      <p class="lede">One index of the site and the work it links to.</p>
-      {groups_html}
+    <div class="page-head"><h1>Everything</h1><p>Every page here, and the code, data and documents they point to.</p></div>
+    <div class="index">{index}</div>
 """)
 
-# sitemap
 urls = "".join(f"<url><loc>https://kaviru2.github.io/{s}</loc></url>" for s, _ in TABS)
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
 print("built", [s or "/" for s, _ in TABS])
