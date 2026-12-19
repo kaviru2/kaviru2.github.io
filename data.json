@@ -463,12 +463,6 @@
           "lng": 81.3333
         },
         {
-          "name": "Kataragama",
-          "country": "Sri Lanka",
-          "lat": 6.4136,
-          "lng": 81.3324
-        },
-        {
           "name": "Sella Kataragama",
           "country": "Sri Lanka",
           "lat": 6.4381,
@@ -509,6 +503,57 @@
           "country": "Sri Lanka",
           "lat": 9.6571,
           "lng": 80.1585
+        },
+        {
+          "name": "Sigiriya",
+          "country": "Sri Lanka",
+          "lat": 7.957,
+          "lng": 80.7603,
+          "note": "Lion Rock"
+        }
+      ]
+    },
+    {
+      "title": "Sri Lanka: east coast loop",
+      "when": "Dec 2025",
+      "story": "A four-day road trip round the island: south to Kataragama, across to Arugam Bay, up the east coast to Trincomalee, and back through Dambulla.",
+      "places": [
+        {
+          "name": "Kataragama",
+          "country": "Sri Lanka",
+          "lat": 6.4136,
+          "lng": 81.3324
+        },
+        {
+          "name": "Ampara",
+          "country": "Sri Lanka",
+          "lat": 7.2918,
+          "lng": 81.6793
+        },
+        {
+          "name": "Arugam Bay",
+          "country": "Sri Lanka",
+          "lat": 6.8422,
+          "lng": 81.8325,
+          "note": "Pottuvil"
+        },
+        {
+          "name": "Kalmunai",
+          "country": "Sri Lanka",
+          "lat": 7.4129,
+          "lng": 81.8266
+        },
+        {
+          "name": "Trincomalee",
+          "country": "Sri Lanka",
+          "lat": 8.5874,
+          "lng": 81.2152
+        },
+        {
+          "name": "Dambulla",
+          "country": "Sri Lanka",
+          "lat": 7.8567,
+          "lng": 80.6492
         }
       ]
     }
