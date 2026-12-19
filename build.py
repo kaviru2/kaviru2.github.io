@@ -94,7 +94,7 @@ overview = f"""
       <div class="cards">
         <a class="card" href="research/"><div class="k">{len(pubs)}</div><div class="t">Papers &amp; reports</div><div class="d">{peer} peer-reviewed · agent recovery, rollback, concurrency</div><span class="go">Research →</span></a>
         <a class="card" href="experience/"><div class="k">{len(D['experience'])}</div><div class="t">Roles</div><div class="d">SYNRA (Japan), WSO2 Research, PhonicsMaker</div><span class="go">Experience →</span></a>
-        <a class="card" href="travels/"><div class="k">{len(countries)}</div><div class="t">Countries visited</div><div class="d">{len(places)} places on the map, plus flight routes</div><span class="go">Travels →</span></a>
+        <a class="card" href="travels/"><div class="k">{len(countries)}</div><div class="t">Countries visited</div><div class="d">{len(places)} places on the map</div><span class="go">Travels →</span></a>
       </div>
 
       <h2>News</h2>
@@ -162,10 +162,9 @@ travels = f"""
       <div class="cards" style="margin-bottom:14px">
         <div class="card"><div class="k">{len(countries)}</div><div class="d">countries: {e(', '.join(countries))}</div></div>
         <div class="card"><div class="k">{len(places)}</div><div class="d">places visited</div></div>
-        <div class="card"><div class="k">{sum(len(t.get('flights', [])) for t in trips)}</div><div class="d">flights on record</div></div>
       </div>
       <div id="map" role="region" aria-label="Map of places visited"></div>
-      <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Visited</span><span><i class="dot" style="background:#94a3b8"></i>Transit only</span><span><i class="dot" style="background:#1d4ed8;border-radius:0;height:2px;width:16px"></i>Flight</span></div>
+      <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Visited</span><span><i class="dot" style="background:#94a3b8"></i>Airport stopover</span></div>
       <h2>Trips</h2>
       {''.join(trip_cards)}
       <h2>Photos</h2>
@@ -182,7 +181,7 @@ map_js = """
   const all=[],groups=[];
   function arc(a,b){const pts=[];for(let i=0;i<=32;i++){const t=i/32,lat=a[0]+(b[0]-a[0])*t,lng=a[1]+(b[1]-a[1])*t,lift=Math.sin(Math.PI*t)*Math.hypot(b[0]-a[0],b[1]-a[1])*0.12;pts.push([lat+lift,lng]);}return pts;}
   TRIPS.forEach((t,i)=>{const g=L.featureGroup().addTo(map);
-    (t.flights||[]).forEach(f=>L.polyline(arc(f.from,f.to),{color:'#1d4ed8',weight:1.5,opacity:.6,dashArray:'4 4'}).bindTooltip(f.label).addTo(g));
+    
     t.places.forEach(p=>{const tr=p.kind==='transit';L.circleMarker([p.lat,p.lng],{radius:tr?4:6,color:'#fff',weight:1.5,fillColor:tr?'#94a3b8':'#c2410c',fillOpacity:1})
       .bindPopup('<b>'+p.name+'</b><br>'+t.title+' · '+t.when+(p.note?'<br>'+p.note:'')).addTo(g);all.push([p.lat,p.lng]);});
     groups.push(g);});
