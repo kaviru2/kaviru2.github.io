@@ -17,11 +17,15 @@
   "news": [
     {
       "when": "Dec 2026",
+      "html": "<em>Omo: Giving Continuing AI-Agent Work a Place to Return To</em> (with Harrison Edwards) accepted at the <a href=\"https://ide-workshop.github.io/\">IDE Workshop</a> at ICSE 2027."
+    },
+    {
+      "when": "Dec 2026",
       "html": "Finished the GS&#8209;JTI placement at SYNRA and returned to Sri Lanka."
     },
     {
       "when": "Nov 2026",
-      "html": "Paper on distribution-aware execution modeling for concurrent Go programs presented at <em>ICTer 2026</em>."
+      "html": "Paper on distribution-aware execution modeling for concurrent Go programs presented as a poster at <em>ICTer 2026</em>."
     },
     {
       "when": "Nov 2026",
@@ -64,7 +68,8 @@
       ],
       "venue": "ACM Conference on AI and Agentic Systems (CAIS), 2026",
       "links": {
-        "paper": "https://arxiv.org/abs/2605.03409",
+        "paper": "https://doi.org/10.1145/3786335.3813141",
+        "arXiv": "https://arxiv.org/abs/2605.03409",
         "code": "https://github.com/wso2-incubator/research-rac"
       }
     },
@@ -79,16 +84,33 @@
       "authors": [
         "Kaviru Hapuarachchi"
       ],
-      "venue": "ICTer 2026, Springer CCIS (to appear)",
+      "venue": "ICTer 2026 (poster), Springer CCIS (to appear)",
       "links": {
         "paper": "https://arxiv.org/abs/2606.17508",
         "code": "https://github.com/kaviru2/Weave"
       }
     },
     {
+      "kind": "peer",
+      "label": "IDE ’27",
+      "topics": [
+        "recovery"
+      ],
+      "title": "Omo: Giving Continuing AI-Agent Work a Place to Return To",
+      "authors": [
+        "Kaviru Hapuarachchi",
+        "Harrison Edwards"
+      ],
+      "venue": "IDE Workshop at ICSE 2027, IEEE (to appear)",
+      "links": {
+        "code": "https://github.com/omoresearch/omo-space"
+      },
+      "selected": true
+    },
+    {
       "kind": "preprint",
       "label": "Preprint",
-      "selected": true,
+      "selected": false,
       "topics": [
         "recovery"
       ],
@@ -99,22 +121,6 @@
       "venue": "Preprint, 2026",
       "links": {
         "data": "https://zenodo.org/records/24122560"
-      }
-    },
-    {
-      "kind": "preprint",
-      "label": "Preprint",
-      "topics": [
-        "recovery"
-      ],
-      "title": "Omo: Giving Continuing AI-Agent Work a Place to Return To",
-      "authors": [
-        "Kaviru Hapuarachchi",
-        "Harrison Edwards"
-      ],
-      "venue": "Preprint, 2026",
-      "links": {
-        "code": "https://github.com/omoresearch/omo-space"
       }
     },
     {
@@ -203,12 +209,12 @@
     "Finalist, I Am a Researcher 2024 (ICTER)",
     "Web Lead, National Olympiad in Informatics 2024"
   ],
-  "travel_intro": "Places I have been, with the flights that got me there. Click a marker for details, or a trip to zoom in.",
+  "travel_intro": "Places I have been. Click a marker for details, or a trip to zoom in.",
   "travels": [
     {
       "title": "Japan: GS‑JTI placement",
       "when": "Oct–Dec 2026",
-      "story": "Six weeks at SYNRA in Higashi-Hiroshima, with weekend trips around the Seto Inland Sea.",
+      "story": "Six weeks at SYNRA in Higashi-Hiroshima, with weekend trips around Hiroshima and the Seto Inland Sea.",
       "places": [
         {
           "name": "Higashi-Hiroshima",
@@ -265,81 +271,85 @@
           "lat": 13.69,
           "lng": 100.7501,
           "kind": "transit"
+        },
+        {
+          "name": "Miyajima (Hatsukaichi)",
+          "country": "Japan",
+          "lat": 34.2959,
+          "lng": 132.3198,
+          "note": "Itsukushima Shrine"
         }
-      ],
-      "flights": [
+      ]
+    },
+    {
+      "title": "India",
+      "when": "Two trips",
+      "story": "A road trip from Bengaluru through Bandipur and Mudumalai up to Ooty in the Nilgiris, and a trip to Kerala: Kochi and the Munnar tea hills.",
+      "places": [
         {
-          "label": "UL308 Colombo → Singapore",
-          "from": [
-            7.1808,
-            79.8841
-          ],
-          "to": [
-            1.3644,
-            103.9915
-          ]
+          "name": "Bengaluru",
+          "country": "India",
+          "lat": 12.9768,
+          "lng": 77.5901
         },
         {
-          "label": "JL36 Singapore → Tokyo Haneda",
-          "from": [
-            1.3644,
-            103.9915
-          ],
-          "to": [
-            35.5494,
-            139.7798
-          ]
+          "name": "Bandipur",
+          "country": "India",
+          "lat": 11.6667,
+          "lng": 76.6333,
+          "note": "Tiger reserve"
         },
         {
-          "label": "JL255 Tokyo Haneda → Hiroshima",
-          "from": [
-            35.5494,
-            139.7798
-          ],
-          "to": [
-            34.4361,
-            132.9194
-          ]
+          "name": "Mudumalai",
+          "country": "India",
+          "lat": 11.6191,
+          "lng": 76.4746,
+          "note": "National park"
         },
         {
-          "label": "JL266 Hiroshima → Tokyo Haneda",
-          "from": [
-            34.4361,
-            132.9194
-          ],
-          "to": [
-            35.5494,
-            139.7798
-          ]
+          "name": "Gudalur",
+          "country": "India",
+          "lat": 11.4992,
+          "lng": 76.4924
         },
         {
-          "label": "JL33 Tokyo Haneda → Bangkok",
-          "from": [
-            35.5494,
-            139.7798
-          ],
-          "to": [
-            13.69,
-            100.7501
-          ]
+          "name": "Naduvattam",
+          "country": "India",
+          "lat": 11.4799,
+          "lng": 76.5444
         },
         {
-          "label": "UL403 Bangkok → Colombo",
-          "from": [
-            13.69,
-            100.7501
-          ],
-          "to": [
-            7.1808,
-            79.8841
-          ]
+          "name": "Ooty",
+          "country": "India",
+          "lat": 11.4127,
+          "lng": 76.7031,
+          "note": "Nilgiri hills"
+        },
+        {
+          "name": "Kochi",
+          "country": "India",
+          "lat": 9.9679,
+          "lng": 76.2444
+        },
+        {
+          "name": "Munnar",
+          "country": "India",
+          "lat": 10.087,
+          "lng": 77.0601,
+          "note": "Kannan Devan tea hills"
+        },
+        {
+          "name": "Kunchithanny",
+          "country": "India",
+          "lat": 10.0138,
+          "lng": 77.0619
         }
       ]
     },
     {
       "title": "Sri Lanka",
       "when": "Home",
-      "story": "Based in Colombo.",
+      "story": "Colombo is home. Beyond it: the hill country, the south coast, the ancient cities, and up to Jaffna.",
       "places": [
         {
           "name": "Colombo",
@@ -347,6 +357,158 @@
           "lat": 6.9022,
           "lng": 79.8607,
           "note": "Home, UCSC"
+        },
+        {
+          "name": "Gampaha",
+          "country": "Sri Lanka",
+          "lat": 7.0917,
+          "lng": 79.9997
+        },
+        {
+          "name": "Kandy",
+          "country": "Sri Lanka",
+          "lat": 7.2931,
+          "lng": 80.635
+        },
+        {
+          "name": "Nuwara Eliya",
+          "country": "Sri Lanka",
+          "lat": 6.9497,
+          "lng": 80.7891
+        },
+        {
+          "name": "Ambewela",
+          "country": "Sri Lanka",
+          "lat": 6.8787,
+          "lng": 80.8138
+        },
+        {
+          "name": "Pattipola",
+          "country": "Sri Lanka",
+          "lat": 6.8559,
+          "lng": 80.8306,
+          "note": "Horton Plains"
+        },
+        {
+          "name": "Talawakelle",
+          "country": "Sri Lanka",
+          "lat": 6.9419,
+          "lng": 80.6584
+        },
+        {
+          "name": "Kotagala",
+          "country": "Sri Lanka",
+          "lat": 6.9253,
+          "lng": 80.6091
+        },
+        {
+          "name": "Ginigathhena",
+          "country": "Sri Lanka",
+          "lat": 6.9891,
+          "lng": 80.4942
+        },
+        {
+          "name": "Haputale",
+          "country": "Sri Lanka",
+          "lat": 6.7682,
+          "lng": 80.9602
+        },
+        {
+          "name": "Idalgashinna",
+          "country": "Sri Lanka",
+          "lat": 6.7819,
+          "lng": 80.8948
+        },
+        {
+          "name": "Sri Pada trail",
+          "country": "Sri Lanka",
+          "lat": 6.8103,
+          "lng": 80.4871,
+          "note": "Heramitipana"
+        },
+        {
+          "name": "Pelmadulla",
+          "country": "Sri Lanka",
+          "lat": 6.6234,
+          "lng": 80.5431
+        },
+        {
+          "name": "Galle",
+          "country": "Sri Lanka",
+          "lat": 6.0328,
+          "lng": 80.215
+        },
+        {
+          "name": "Unawatuna",
+          "country": "Sri Lanka",
+          "lat": 6.0202,
+          "lng": 80.2475
+        },
+        {
+          "name": "Bentota",
+          "country": "Sri Lanka",
+          "lat": 6.4215,
+          "lng": 79.9979
+        },
+        {
+          "name": "Tissamaharama",
+          "country": "Sri Lanka",
+          "lat": 6.2771,
+          "lng": 81.2893
+        },
+        {
+          "name": "Kirinda",
+          "country": "Sri Lanka",
+          "lat": 6.2167,
+          "lng": 81.3333
+        },
+        {
+          "name": "Kataragama",
+          "country": "Sri Lanka",
+          "lat": 6.4136,
+          "lng": 81.3324
+        },
+        {
+          "name": "Sella Kataragama",
+          "country": "Sri Lanka",
+          "lat": 6.4381,
+          "lng": 81.3035
+        },
+        {
+          "name": "Yala",
+          "country": "Sri Lanka",
+          "lat": 6.3725,
+          "lng": 81.5185
+        },
+        {
+          "name": "Kurunegala",
+          "country": "Sri Lanka",
+          "lat": 7.487,
+          "lng": 80.3649
+        },
+        {
+          "name": "Anuradhapura",
+          "country": "Sri Lanka",
+          "lat": 8.335,
+          "lng": 80.4106
+        },
+        {
+          "name": "Kalkudah",
+          "country": "Sri Lanka",
+          "lat": 7.9157,
+          "lng": 81.5604
+        },
+        {
+          "name": "Jaffna",
+          "country": "Sri Lanka",
+          "lat": 9.6651,
+          "lng": 80.0093
+        },
+        {
+          "name": "Chavakachcheri",
+          "country": "Sri Lanka",
+          "lat": 9.6571,
+          "lng": 80.1585
         }
       ]
     }
@@ -413,7 +575,7 @@
       "items": [
         {
           "title": "Travels",
-          "desc": "Map of places visited, with real flight routes",
+          "desc": "Map of places I have visited",
           "href": "../travels/"
         }
       ]
