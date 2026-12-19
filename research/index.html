@@ -3,42 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I study how AI agents recover when the actions they take in real systems fail.">
+  <meta name="description" content="I work on AI agents that can clean up after themselves.">
   <meta name="author" content="Kaviru Hapuarachchi">
   <title>Research · Kaviru Hapuarachchi</title>
   <link rel="canonical" href="https://kaviru2.github.io/research/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:title" content="Research · Kaviru Hapuarachchi">
-  <meta property="og:description" content="I study how AI agents recover when the actions they take in real systems fail.">
+  <meta property="og:description" content="I work on AI agents that can clean up after themselves.">
   <meta property="og:url" content="https://kaviru2.github.io/research/">
   <meta property="og:type" content="profile">
+  <link rel="preload" href="../fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="masthead"><div class="inner">
-    <a class="brand" href="../">Kaviru Hapuarachchi<small>AI agents · failure recovery</small></a>
-    <nav class="tabs" aria-label="Sections"><a href="../">Overview</a><a href="../research/" aria-current=page>Research</a><a href="../experience/">Experience</a><a href="../travels/">Travels</a><a href="../everything/">Everything</a></nav>
-  </div></header>
-  <div class="wrap">
-    <main id="main">
+  <header class="bar">
+    <a class="who" href="../">Kaviru Hapuarachchi</a>
+    <nav aria-label="Sections"><a href="../">Overview</a><a href="../research/" aria-current=page>Research</a><a href="../experience/">Experience</a><a href="../travels/">Travels</a><a href="../everything/">Everything</a></nav>
+  </header>
+  <div class="wrap"><main id="main">
 
-      <h1>Research</h1>
-      <p class="lede">Agents now take real actions: they book, pay, deploy and edit. When one step fails, the system has to undo or repair what came before. I work on making that recovery explicit, testable and measurable.</p>
-      <div class="cards"><div class="card"><div class="t">Applied AI</div><div class="d">Retrieval-augmented systems for practical decisions, from first aid to industrial reports.</div></div><div class="card"><div class="t">Concurrency</div><div class="d">Modeling the execution of concurrent programs, with Go as the test bed.</div></div><div class="card"><div class="t">Agent recovery</div><div class="d">Compensation, rollback and checkpointing for LLM agents; how real agent runtimes handle failure.</div></div></div>
-      <h2>Publications</h2>
-      <div class="filters" role="group" aria-label="Filter by topic"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="applied">Applied AI</button><button type="button" aria-pressed="false" data-f="concurrency">Concurrency</button><button type="button" aria-pressed="false" data-f="recovery">Agent recovery</button></div>
-      <p class="sub">Peer-reviewed</p>
-      <ul class="work" data-list><li data-kind="peer" data-topic="recovery"><span class="tag">CAIS ’26</span><span class="title">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</span><br><span class="authors">Srinath Perera, <strong>Kaviru Hapuarachchi</strong>, Frank Leymann, Rania Khalaf</span><br><em>ACM Conference on AI and Agentic Systems (CAIS), 2026</em> <span class="item-links"><a href="https://doi.org/10.1145/3786335.3813141">paper</a><a href="https://arxiv.org/abs/2605.03409">arXiv</a><a href="https://github.com/wso2-incubator/research-rac">code</a></span></li><li data-kind="peer" data-topic="concurrency"><span class="tag">ICTer ’26</span><span class="title">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br><em>ICTer 2026 (poster), Springer CCIS (to appear)</em> <span class="item-links"><a href="https://arxiv.org/abs/2606.17508">paper</a><a href="https://github.com/kaviru2/Weave">code</a></span></li><li data-kind="peer" data-topic="recovery"><span class="tag">IDE ’27</span><span class="title">Omo: Giving Continuing AI-Agent Work a Place to Return To</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong>, Harrison Edwards</span><br><em>IDE Workshop at ICSE 2027, IEEE (to appear)</em> <span class="item-links"><a href="https://github.com/omoresearch/omo-space">code</a></span></li></ul>
-      <p class="sub">Preprints and reports</p>
-      <ul class="work" data-list><li data-kind="preprint" data-topic="recovery"><span class="tag">Preprint</span><span class="title">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong></span><br><em>Preprint, 2026</em> <span class="item-links"><a href="https://zenodo.org/records/24122560">data</a></span></li><li data-kind="report" data-topic="recovery"><span class="tag">Report</span><span class="title">Omo Builder: Evidence-Gated Agentic Productization</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong>, Harrison Edwards</span><br><em>Technical report, 2026</em> <span class="item-links"><a href="https://doi.org/10.13140/RG.2.2.29512.89604">report</a></span></li><li data-kind="preprint" data-topic="applied"><span class="tag">Preprint</span><span class="title">Leveraging RAFT to Empower Confident First-Aid Decisions in Emergencies</span><br><span class="authors"><strong>Kaviru Hapuarachchi</strong>, Shakthi Warnakulasooriya</span><br><em>Preprint, 2024</em> <span class="item-links"><a href="https://doi.org/10.13140/RG.2.2.35911.30888">paper</a></span></li></ul>
+    <div class="page-head"><h1>Research</h1><p>Agents now take real actions: they book, pay, deploy and edit. When one step fails, the system has to undo or repair what came before. I work on making that recovery explicit, testable and measurable.</p></div>
+    <div class="topics"><div><h3>Applied AI</h3><p>Retrieval-augmented systems for practical decisions, from first aid to industrial reports.</p></div><div><h3>Concurrency</h3><p>Modeling the execution of concurrent programs, with Go as the test bed.</p></div><div><h3>Agent recovery</h3><p>Compensation, rollback and checkpointing for LLM agents; how real agent runtimes handle failure.</p></div></div>
+    <section>
+      <h2>Papers</h2>
+      <div class="filter" role="group" aria-label="Filter by topic" style="margin-top:12px"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="applied">Applied AI</button><button type="button" aria-pressed="false" data-f="concurrency">Concurrency</button><button type="button" aria-pressed="false" data-f="recovery">Agent recovery</button></div>
+      <div class="group-title">Peer-reviewed</div>
+      <ul class="list pubs" data-list><li data-topic="recovery"><div class="yr">2026</div><div><div class="t">Robust Agent Compensation (RAC): Teaching AI Agents to Compensate</div><div class="m">Srinath Perera, <b>Kaviru Hapuarachchi</b>, Frank Leymann, Rania Khalaf</div><div class="m"><span class="venue">ACM Conference on AI and Agentic Systems (CAIS), 2026</span></div><div class="ext"><a href="https://doi.org/10.1145/3786335.3813141">paper</a><a href="https://arxiv.org/abs/2605.03409">arXiv</a><a href="https://github.com/wso2-incubator/research-rac">code</a></div></div></li><li data-topic="concurrency"><div class="yr">2026</div><div><div class="t">When the Next Step Is Not One Step: Distribution-Aware Execution Modeling for Concurrent Go Programs</div><div class="m"><b>Kaviru Hapuarachchi</b></div><div class="m"><span class="venue">ICTer 2026 (poster), Springer CCIS (to appear)</span></div><div class="ext"><a href="https://arxiv.org/abs/2606.17508">paper</a><a href="https://github.com/kaviru2/Weave">code</a></div></div></li><li data-topic="recovery"><div class="yr">2027</div><div><div class="t">Omo: Giving Continuing AI-Agent Work a Place to Return To</div><div class="m"><b>Kaviru Hapuarachchi</b>, Harrison Edwards</div><div class="m"><span class="venue">IDE Workshop at ICSE 2027, IEEE (to appear)</span></div><div class="ext"><a href="https://github.com/omoresearch/omo-space">code</a></div></div></li></ul>
+      <div class="group-title">Preprints and reports</div>
+      <ul class="list pubs" data-list><li data-topic="recovery"><div class="yr">2026</div><div><div class="t">Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes</div><div class="m"><b>Kaviru Hapuarachchi</b></div><div class="m"><span class="venue">Preprint, 2026</span></div><div class="ext"><a href="https://zenodo.org/records/24122560">data</a></div></div></li><li data-topic="recovery"><div class="yr">2026</div><div><div class="t">Omo Builder: Evidence-Gated Agentic Productization</div><div class="m"><b>Kaviru Hapuarachchi</b>, Harrison Edwards</div><div class="m"><span class="venue">Technical report, 2026</span></div><div class="ext"><a href="https://doi.org/10.13140/RG.2.2.29512.89604">report</a></div></div></li><li data-topic="applied"><div class="yr">2024</div><div><div class="t">Leveraging RAFT to Empower Confident First-Aid Decisions in Emergencies</div><div class="m"><b>Kaviru Hapuarachchi</b>, Shakthi Warnakulasooriya</div><div class="m"><span class="venue">Preprint, 2024</span></div><div class="ext"><a href="https://doi.org/10.13140/RG.2.2.35911.30888">paper</a></div></div></li></ul>
+    </section>
 
-    </main>
-    <footer><span>Last updated December 2026</span><span>Plain HTML, no trackers. <a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
-  </div>
+  </main></div>
+  <footer><span>Updated December 2026 · Colombo</span><span><a href="https://github.com/kaviru2/kaviru2.github.io">Source</a></span></footer>
   <script>
-  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
-    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.filter button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));
     const f=b.dataset.f;
     document.querySelectorAll('[data-list] li').forEach(li=>{li.hidden=!(f==='all'||li.dataset.topic.split(' ').includes(f));});
   }));
