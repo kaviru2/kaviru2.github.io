@@ -165,7 +165,7 @@
       "text": "Built a retrieval-augmented pipeline that answers customer questions about machine-vibration reports; evaluated self-hosted LLMs for on-device use."
     },
     {
-      "when": "2026–",
+      "when": "2026",
       "org": "WSO2 Research",
       "place": "Colombo",
       "role": "Research Volunteer",
@@ -250,27 +250,6 @@
           "lat": 34.3853,
           "lng": 132.4553,
           "note": "Weekend visits; met the Ding lab at Hiroshima University"
-        },
-        {
-          "name": "Tokyo (Haneda)",
-          "country": "Japan",
-          "lat": 35.5494,
-          "lng": 139.7798,
-          "kind": "transit"
-        },
-        {
-          "name": "Singapore (Changi)",
-          "country": "Singapore",
-          "lat": 1.3644,
-          "lng": 103.9915,
-          "kind": "transit"
-        },
-        {
-          "name": "Bangkok (Suvarnabhumi)",
-          "country": "Thailand",
-          "lat": 13.69,
-          "lng": 100.7501,
-          "kind": "transit"
         },
         {
           "name": "Miyajima (Hatsukaichi)",
