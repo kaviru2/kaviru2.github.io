@@ -164,29 +164,36 @@ travels = f"""
         <div class="card"><div class="k">{len(places)}</div><div class="d">places visited</div></div>
       </div>
       <div id="map" role="region" aria-label="Map of places visited"></div>
-      <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Visited</span><span><i class="dot" style="background:#94a3b8"></i>Airport stopover</span></div>
+      <div class="legend"><span><i class="dot" style="background:#c2410c"></i>Visited</span><span>Scroll or pinch to zoom · click a number to expand</span></div>
       <h2>Trips</h2>
       {''.join(trip_cards)}
       <h2>Photos</h2>
       {gal_html}
 """
 leaflet_head = """
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">"""
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.css" integrity="sha384-uTttxo/aOKbdE5RlD/SPzSDoDmNvGlUYPjONi2MN/b7c9HPSvW07OIuyP7uL6jxK" crossorigin="anonymous">"""
 map_js = """
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@5.24.2/dist/maplibre-gl.js" integrity="sha384-X6kbdejl82fAIaiA17OIV7LfhWyT6rQvwuUjE6h1+vcrMM+DMjVkzy6lgHDrNksF" crossorigin="anonymous"></script>
   <script>
   const TRIPS=%s;
-  const map=L.map('map',{scrollWheelZoom:false,worldCopyJump:true});
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:18}).addTo(map);
-  const all=[],groups=[];
-  function arc(a,b){const pts=[];for(let i=0;i<=32;i++){const t=i/32,lat=a[0]+(b[0]-a[0])*t,lng=a[1]+(b[1]-a[1])*t,lift=Math.sin(Math.PI*t)*Math.hypot(b[0]-a[0],b[1]-a[1])*0.12;pts.push([lat+lift,lng]);}return pts;}
-  TRIPS.forEach((t,i)=>{const g=L.featureGroup().addTo(map);
-    
-    t.places.forEach(p=>{const tr=p.kind==='transit';L.circleMarker([p.lat,p.lng],{radius:tr?4:6,color:'#fff',weight:1.5,fillColor:tr?'#94a3b8':'#c2410c',fillOpacity:1})
-      .bindPopup('<b>'+p.name+'</b><br>'+t.title+' · '+t.when+(p.note?'<br>'+p.note:'')).addTo(g);all.push([p.lat,p.lng]);});
-    groups.push(g);});
-  map.fitBounds(all,{padding:[24,24]});
-  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>{map.fitBounds(groups[+a.dataset.focus].getBounds(),{padding:[30,30],maxZoom:9});}));
+  const feats=[];TRIPS.forEach((t,i)=>t.places.forEach(p=>feats.push({type:'Feature',geometry:{type:'Point',coordinates:[p.lng,p.lat]},properties:{name:p.name,trip:i,title:t.title,when:t.when,note:p.note||''}})));
+  function bounds(fs){const b=new maplibregl.LngLatBounds();fs.forEach(f=>b.extend(f.geometry.coordinates));return b;}
+  const map=new maplibregl.Map({container:'map',style:'https://tiles.openfreemap.org/styles/liberty',bounds:bounds(feats),fitBoundsOptions:{padding:40},scrollZoom:true,dragRotate:false,pitchWithRotate:false,attributionControl:{compact:true}});
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+  map.addControl(new maplibregl.FullscreenControl(),'top-right');
+  map.on('load',()=>{
+    map.getStyle().layers.forEach(l=>{if(l.layout&&l.layout['text-field'])map.setLayoutProperty(l.id,'text-field',['coalesce',['get','name:en'],['get','name_en'],['get','name']]);});
+    map.addSource('pl',{type:'geojson',data:{type:'FeatureCollection',features:feats},cluster:true,clusterRadius:36,clusterMaxZoom:7});
+    map.addLayer({id:'cl',type:'circle',source:'pl',filter:['has','point_count'],paint:{'circle-color':'#c2410c','circle-opacity':.9,'circle-radius':['step',['get','point_count'],13,5,17,15,22],'circle-stroke-color':'#fff','circle-stroke-width':2}});
+    map.addLayer({id:'cn',type:'symbol',source:'pl',filter:['has','point_count'],layout:{'text-field':['get','point_count_abbreviated'],'text-size':12,'text-font':['Noto Sans Bold']},paint:{'text-color':'#fff'}});
+    map.addLayer({id:'pt',type:'circle',source:'pl',filter:['!',['has','point_count']],paint:{'circle-color':'#c2410c','circle-radius':6,'circle-stroke-color':'#fff','circle-stroke-width':2}});
+    map.addLayer({id:'lb',type:'symbol',source:'pl',filter:['!',['has','point_count']],minzoom:6,layout:{'text-field':['get','name'],'text-size':12,'text-offset':[0,1.1],'text-anchor':'top','text-font':['Noto Sans Regular']},paint:{'text-color':'#7c2d12','text-halo-color':'#fff','text-halo-width':1.5}});
+    map.on('click','cl',async e=>{const f=e.features[0];const z=await map.getSource('pl').getClusterExpansionZoom(f.properties.cluster_id);map.easeTo({center:f.geometry.coordinates,zoom:z+0.5});});
+    map.on('click','pt',e=>{const p=e.features[0].properties;new maplibregl.Popup({offset:10}).setLngLat(e.features[0].geometry.coordinates).setHTML('<b>'+p.name+'</b><br>'+p.title+' · '+p.when+(p.note?'<br>'+p.note:'')).addTo(map);});
+    ['cl','pt'].forEach(id=>{map.on('mouseenter',id,()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave',id,()=>map.getCanvas().style.cursor='');});
+  });
+  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>{map.fitBounds(bounds(feats.filter(f=>f.properties.trip==+a.dataset.focus)),{padding:50,maxZoom:10});document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'});}));
   </script>""" % json.dumps(trips)
 page("travels/", "Travels", travels, extra_head=leaflet_head, extra_tail=map_js)
 
