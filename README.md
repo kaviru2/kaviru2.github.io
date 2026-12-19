@@ -12,4 +12,4 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-The site is plain HTML and CSS with no build step or external dependencies.
+Content lives in `data.json`. Edit it, then run `python3 build.py` to regenerate the five tab pages (stdlib only). The Travels tab loads Leaflet from unpkg (SRI-pinned) and OpenStreetMap tiles. Add gallery photos under `photos/` and list them in `data.json` → `photos`.
