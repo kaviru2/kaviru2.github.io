@@ -944,6 +944,78 @@
       "trip": 0,
       "w": 720,
       "h": 540
+    },
+    {
+      "src": "photos/ooty-town.jpg",
+      "alt": "The hillside town of Ooty, Ooty, India",
+      "caption": "The hillside town of Ooty. Ooty, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/ooty-daisies.jpg",
+      "alt": "Daisies in the Nilgiri hills, Ooty, India",
+      "caption": "Daisies in the Nilgiri hills. Ooty, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/munnar-road.jpg",
+      "alt": "The road up into Munnar, Munnar, India",
+      "caption": "The road up into Munnar. Munnar, India",
+      "trip": 1,
+      "w": 405,
+      "h": 720
+    },
+    {
+      "src": "photos/munnar-hills.jpg",
+      "alt": "Tea-covered hills around Munnar, Munnar, India",
+      "caption": "Tea-covered hills around Munnar. Munnar, India",
+      "trip": 1,
+      "w": 405,
+      "h": 720
+    },
+    {
+      "src": "photos/galle-stadium.jpg",
+      "alt": "Galle cricket ground below the fort, Galle, Sri Lanka",
+      "caption": "Galle cricket ground below the fort. Galle, Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
+    },
+    {
+      "src": "photos/galle-beach.jpg",
+      "alt": "The beach just outside Galle, Galle, Sri Lanka",
+      "caption": "The beach just outside Galle. Galle, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 405
+    },
+    {
+      "src": "photos/galle-rocks.jpg",
+      "alt": "Waves on the rocks at Galle, Galle, Sri Lanka",
+      "caption": "Waves on the rocks at Galle. Galle, Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
+    },
+    {
+      "src": "photos/colombo-sea-sunset.jpg",
+      "alt": "Sunset over the sea and the coastal railway, Colombo, Sri Lanka",
+      "caption": "Sunset over the sea and the coastal railway. Colombo, Sri Lanka",
+      "trip": 2,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/colombo-storm-sunset.jpg",
+      "alt": "Storm clouds at sunset over the city, Colombo, Sri Lanka",
+      "caption": "Storm clouds at sunset over the city. Colombo, Sri Lanka",
+      "trip": 2,
+      "w": 540,
+      "h": 720
     }
   ],
   "everything": [
