@@ -540,257 +540,410 @@
     {
       "src": "photos/tea-03.jpg",
       "alt": "Walking through tea rows in the hill country, Sri Lanka",
-      "caption": "Walking through tea rows in the hill country. Sri Lanka"
+      "caption": "Walking through tea rows in the hill country. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/jaffna-library.jpg",
       "alt": "Jaffna Public Library at dusk, Jaffna, Sri Lanka",
-      "caption": "Jaffna Public Library at dusk. Jaffna, Sri Lanka"
+      "caption": "Jaffna Public Library at dusk. Jaffna, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/me-torii.jpg",
       "alt": "Me at the floating torii, Miyajima, Japan",
-      "caption": "Me at the floating torii. Miyajima, Japan"
+      "caption": "Me at the floating torii. Miyajima, Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/miyajima-torii.jpg",
       "alt": "The floating torii at Miyajima, seen from the shore, Miyajima, Japan",
-      "caption": "The floating torii at Miyajima, seen from the shore. Miyajima, Japan"
+      "caption": "The floating torii at Miyajima, seen from the shore. Miyajima, Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/hh-sunset.jpg",
       "alt": "Sunset over the hills, Hiroshima, Japan",
-      "caption": "Sunset over the hills. Hiroshima, Japan"
+      "caption": "Sunset over the hills. Hiroshima, Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/east-forest.jpg",
       "alt": "Forest rolling out to blue ridges, East coast road, Sri Lanka",
-      "caption": "Forest rolling out to blue ridges. East coast road, Sri Lanka"
+      "caption": "Forest rolling out to blue ridges. East coast road, Sri Lanka",
+      "trip": 3,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/anuradhapura-stupa.jpg",
       "alt": "A white stupa, Anuradhapura, Sri Lanka",
-      "caption": "A white stupa. Anuradhapura, Sri Lanka"
+      "caption": "A white stupa. Anuradhapura, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 405
     },
     {
       "src": "photos/okayama-tram.jpg",
       "alt": "A tram crossing, Okayama, Japan",
-      "caption": "A tram crossing. Okayama, Japan"
+      "caption": "A tram crossing. Okayama, Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/sl-waterfall-cliff.jpg",
       "alt": "A tiered waterfall in the hills, Sri Lanka",
-      "caption": "A tiered waterfall in the hills. Sri Lanka"
+      "caption": "A tiered waterfall in the hills. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/east-river.jpg",
       "alt": "A rocky river under old trees, Kataragama, Sri Lanka",
-      "caption": "A rocky river under old trees. Kataragama, Sri Lanka"
+      "caption": "A rocky river under old trees. Kataragama, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/aut-07.jpg",
       "alt": "A bare tree against the evening sky, Japan",
-      "caption": "A bare tree against the evening sky. Japan"
+      "caption": "A bare tree against the evening sky. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/mtn-05.jpg",
       "alt": "On a pine ridge above the hills, Sri Lanka",
-      "caption": "On a pine ridge above the hills. Sri Lanka"
+      "caption": "On a pine ridge above the hills. Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 405
     },
     {
       "src": "photos/ne-postoffice.jpg",
       "alt": "The old post office, Nuwara Eliya, Sri Lanka",
-      "caption": "The old post office. Nuwara Eliya, Sri Lanka"
+      "caption": "The old post office. Nuwara Eliya, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 405
     },
     {
       "src": "photos/east-kovil.jpg",
       "alt": "A painted kovil tower, with a peacock on the wall, Kataragama, Sri Lanka",
-      "caption": "A painted kovil tower, with a peacock on the wall. Kataragama, Sri Lanka"
+      "caption": "A painted kovil tower, with a peacock on the wall. Kataragama, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/food-02.jpg",
       "alt": "Agedashi tofu, Japan",
-      "caption": "Agedashi tofu. Japan"
+      "caption": "Agedashi tofu. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/jaffna-sunset.jpg",
       "alt": "Sunset over the lagoon, Jaffna, Sri Lanka",
-      "caption": "Sunset over the lagoon. Jaffna, Sri Lanka"
+      "caption": "Sunset over the lagoon. Jaffna, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/miyajima-shrine.jpg",
       "alt": "Shrine eaves at Itsukushima, Miyajima, Japan",
-      "caption": "Shrine eaves at Itsukushima. Miyajima, Japan"
+      "caption": "Shrine eaves at Itsukushima. Miyajima, Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/east-beach.jpg",
       "alt": "Waves on a grey morning, East coast, Sri Lanka",
-      "caption": "Waves on a grey morning. East coast, Sri Lanka"
+      "caption": "Waves on a grey morning. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/tea-01.jpg",
       "alt": "Morning sun over the hill-country valleys, Sri Lanka",
-      "caption": "Morning sun over the hill-country valleys. Sri Lanka"
+      "caption": "Morning sun over the hill-country valleys. Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 630
     },
     {
       "src": "photos/wf-02.jpg",
       "alt": "A river weir below a pagoda in autumn, Japan",
-      "caption": "A river weir below a pagoda in autumn. Japan"
+      "caption": "A river weir below a pagoda in autumn. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/tmp-02.jpg",
       "alt": "A temple gopuram with an elephant statue, Sri Lanka",
-      "caption": "A temple gopuram with an elephant statue. Sri Lanka"
+      "caption": "A temple gopuram with an elephant statue. Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/east-paddy.jpg",
       "alt": "Paddy fields under a monsoon sky, East coast, Sri Lanka",
-      "caption": "Paddy fields under a monsoon sky. East coast, Sri Lanka"
+      "caption": "Paddy fields under a monsoon sky. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/hh-okonomiyaki.jpg",
       "alt": "Hiroshima-style okonomiyaki, Hiroshima, Japan",
-      "caption": "Hiroshima-style okonomiyaki. Hiroshima, Japan"
+      "caption": "Hiroshima-style okonomiyaki. Hiroshima, Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/sun-04.jpg",
       "alt": "Sunset over the palms, Sri Lanka",
-      "caption": "Sunset over the palms. Sri Lanka"
+      "caption": "Sunset over the palms. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/lake-03.jpg",
       "alt": "A long pier into the Seto Inland Sea, Hiroshima, Japan",
-      "caption": "A long pier into the Seto Inland Sea. Hiroshima, Japan"
+      "caption": "A long pier into the Seto Inland Sea. Hiroshima, Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/east-bridge.jpg",
       "alt": "A long bridge under a cloud bank, East coast, Sri Lanka",
-      "caption": "A long bridge under a cloud bank. East coast, Sri Lanka"
+      "caption": "A long bridge under a cloud bank. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/city-04.jpg",
       "alt": "Traffic below the Lotus Tower, Colombo, Sri Lanka",
-      "caption": "Traffic below the Lotus Tower. Colombo, Sri Lanka"
+      "caption": "Traffic below the Lotus Tower. Colombo, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/aut-02.jpg",
       "alt": "Autumn colour along a cycle path, Japan",
-      "caption": "Autumn colour along a cycle path. Japan"
+      "caption": "Autumn colour along a cycle path. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/sl-waterfall-tall.jpg",
       "alt": "A thin waterfall down a dark cliff, Sri Lanka",
-      "caption": "A thin waterfall down a dark cliff. Sri Lanka"
+      "caption": "A thin waterfall down a dark cliff. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/east-rock.jpg",
       "alt": "A rock outcrop through the trees, East coast, Sri Lanka",
-      "caption": "A rock outcrop through the trees. East coast, Sri Lanka"
+      "caption": "A rock outcrop through the trees. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/tmp-03.jpg",
       "alt": "The Temple of the Tooth, Kandy, Sri Lanka",
-      "caption": "The Temple of the Tooth. Kandy, Sri Lanka"
+      "caption": "The Temple of the Tooth. Kandy, Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 405
     },
     {
       "src": "photos/wf-03.jpg",
       "alt": "A river through town in autumn, Japan",
-      "caption": "A river through town in autumn. Japan"
+      "caption": "A river through town in autumn. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/mtn-04.jpg",
       "alt": "Fog over forested hills, Japan",
-      "caption": "Fog over forested hills. Japan"
+      "caption": "Fog over forested hills. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/east-road.jpg",
       "alt": "An empty road under cirrus, East coast, Sri Lanka",
-      "caption": "An empty road under cirrus. East coast, Sri Lanka"
+      "caption": "An empty road under cirrus. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/food-03.jpg",
       "alt": "A salmon bowl with gyoza and miso, Japan",
-      "caption": "A salmon bowl with gyoza and miso. Japan"
+      "caption": "A salmon bowl with gyoza and miso. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/sl-hills-falls.jpg",
       "alt": "Tea hills and a distant waterfall, Sri Lanka",
-      "caption": "Tea hills and a distant waterfall. Sri Lanka"
+      "caption": "Tea hills and a distant waterfall. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/aut-01.jpg",
       "alt": "A red maple by the roadside, Japan",
-      "caption": "A red maple by the roadside. Japan"
+      "caption": "A red maple by the roadside. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/east-clocktower.jpg",
       "alt": "A town clock tower and flags, East coast, Sri Lanka",
-      "caption": "A town clock tower and flags. East coast, Sri Lanka"
+      "caption": "A town clock tower and flags. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/city-05.jpg",
       "alt": "A city street in the evening, Sri Lanka",
-      "caption": "A city street in the evening. Sri Lanka"
+      "caption": "A city street in the evening. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/hike-02.jpg",
       "alt": "Old stone steps in the woods, Hiroshima, Japan",
-      "caption": "Old stone steps in the woods. Hiroshima, Japan"
+      "caption": "Old stone steps in the woods. Hiroshima, Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/sun-03.jpg",
       "alt": "Storm clouds over the paddy fields at sunset, Sri Lanka",
-      "caption": "Storm clouds over the paddy fields at sunset. Sri Lanka"
+      "caption": "Storm clouds over the paddy fields at sunset. Sri Lanka",
+      "trip": 2,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/east-arch.jpg",
       "alt": "An old arched gateway, East coast, Sri Lanka",
-      "caption": "An old arched gateway. East coast, Sri Lanka"
+      "caption": "An old arched gateway. East coast, Sri Lanka",
+      "trip": 3,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/lake-02.jpg",
       "alt": "Islands across the water on a grey day, Hiroshima, Japan",
-      "caption": "Islands across the water on a grey day. Hiroshima, Japan"
+      "caption": "Islands across the water on a grey day. Hiroshima, Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/aut-03.jpg",
       "alt": "Maples across an open park, Japan",
-      "caption": "Maples across an open park. Japan"
+      "caption": "Maples across an open park. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/tmp-05.jpg",
       "alt": "Pines on the way up, Miyajima, Japan",
-      "caption": "Pines on the way up. Miyajima, Japan"
+      "caption": "Pines on the way up. Miyajima, Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/aut-08.jpg",
       "alt": "Low sun through autumn trees, Japan",
-      "caption": "Low sun through autumn trees. Japan"
+      "caption": "Low sun through autumn trees. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/city-03.jpg",
       "alt": "A tree-lined street, Japan",
-      "caption": "A tree-lined street. Japan"
+      "caption": "A tree-lined street. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/sun-06.jpg",
       "alt": "Sunset over a pond, Sri Lanka",
-      "caption": "Sunset over a pond. Sri Lanka"
+      "caption": "Sunset over a pond. Sri Lanka",
+      "trip": 2,
+      "w": 405,
+      "h": 720
     },
     {
       "src": "photos/aut-05.jpg",
       "alt": "Red and yellow maple leaves, Japan",
-      "caption": "Red and yellow maple leaves. Japan"
+      "caption": "Red and yellow maple leaves. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     },
     {
       "src": "photos/aut-06.jpg",
       "alt": "A leaf-covered path, Japan",
-      "caption": "A leaf-covered path. Japan"
+      "caption": "A leaf-covered path. Japan",
+      "trip": 0,
+      "w": 540,
+      "h": 720
     },
     {
       "src": "photos/wf-05.jpg",
       "alt": "A garden pond with a small waterfall, Japan",
-      "caption": "A garden pond with a small waterfall. Japan"
+      "caption": "A garden pond with a small waterfall. Japan",
+      "trip": 0,
+      "w": 720,
+      "h": 540
     }
   ],
   "everything": [
