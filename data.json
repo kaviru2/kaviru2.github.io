@@ -1008,6 +1008,142 @@
       "trip": 2,
       "w": 540,
       "h": 720
+    },
+    {
+      "src": "photos/in-palms-paddy.jpg",
+      "alt": "Palms and paddy fields under a monsoon sky, Karnataka, India",
+      "caption": "Palms and paddy fields under a monsoon sky. Karnataka, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-wetlands.jpg",
+      "alt": "Green wetlands on the drive south, Karnataka, India",
+      "caption": "Green wetlands on the drive south. Karnataka, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-deer-resort.jpg",
+      "alt": "Spotted deer grazing at dusk, Bandipur, India",
+      "caption": "Spotted deer grazing at dusk. Bandipur, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-storm-sky.jpg",
+      "alt": "Storm clouds over the low hills, Bandipur, India",
+      "caption": "Storm clouds over the low hills. Bandipur, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-village-hills.jpg",
+      "alt": "A village below cloud-wrapped hills, Gudalur, India",
+      "caption": "A village below cloud-wrapped hills. Gudalur, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-misty-ridges.jpg",
+      "alt": "Misty ridges on the road to Ooty, Nilgiris, India",
+      "caption": "Misty ridges on the road to Ooty. Nilgiris, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-dead-trees.jpg",
+      "alt": "Bare trees against the mountains, Nilgiris, India",
+      "caption": "Bare trees against the mountains. Nilgiris, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-tea-peak.jpg",
+      "alt": "Tea slopes below a rocky peak, Nilgiris, India",
+      "caption": "Tea slopes below a rocky peak. Nilgiris, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-hill-building.jpg",
+      "alt": "An old building on the green slopes, Ooty, India",
+      "caption": "An old building on the green slopes. Ooty, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-evening-farmland.jpg",
+      "alt": "Evening sky over the farmland, Nilgiris, India",
+      "caption": "Evening sky over the farmland. Nilgiris, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/in-foothill-storm.jpg",
+      "alt": "Storm over the misty foothills, Nilgiris, India",
+      "caption": "Storm over the misty foothills. Nilgiris, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/in-gaur.jpg",
+      "alt": "A gaur at the forest edge, Mudumalai, India",
+      "caption": "A gaur at the forest edge. Mudumalai, India",
+      "trip": 1,
+      "w": 706,
+      "h": 720
+    },
+    {
+      "src": "photos/in-deer-meadow.jpg",
+      "alt": "Spotted deer in a misty meadow, Mudumalai, India",
+      "caption": "Spotted deer in a misty meadow. Mudumalai, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/in-chital-herd.jpg",
+      "alt": "A chital herd on open grassland, Mudumalai, India",
+      "caption": "A chital herd on open grassland. Mudumalai, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/in-elephants.jpg",
+      "alt": "Elephants among the forest trees, Mudumalai, India",
+      "caption": "Elephants among the forest trees. Mudumalai, India",
+      "trip": 1,
+      "w": 720,
+      "h": 540
+    },
+    {
+      "src": "photos/in-eagle.jpg",
+      "alt": "A crested serpent eagle on a branch, Mudumalai, India",
+      "caption": "A crested serpent eagle on a branch. Mudumalai, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
+    },
+    {
+      "src": "photos/in-peacock.jpg",
+      "alt": "A peacock in the monsoon green, Mudumalai, India",
+      "caption": "A peacock in the monsoon green. Mudumalai, India",
+      "trip": 1,
+      "w": 540,
+      "h": 720
     }
   ],
   "everything": [
