@@ -35,6 +35,11 @@ def page(slug, title, body, extra_head="", extra_tail=""):
   <meta property="og:description" content="{e(DESC)}">
   <meta property="og:url" content="https://kaviru2.github.io/{slug}">
   <meta property="og:type" content="profile">
+  <meta property="og:image" content="https://kaviru2.github.io/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{e(D['name'])}: AI agents that can clean up after themselves">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="{up}fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{up}styles.css">{extra_head}
 </head>
@@ -116,7 +121,7 @@ links_html = "".join(f'<a href="{e(u)}">{e(k)}</a>' for k, u in D["links"].items
 # ---------- Overview ----------
 if len(photos) >= 3:
     right = '<div class="collage">' + "".join(
-        f'<figure class="print"><img src="{e(g["src"])}" alt="{e(g["alt"])}"><figcaption class="cap">{e(g["caption"])}</figcaption></figure>'
+        f'<figure class="print"><img src="{e(g["src"].replace("photos/", "photos/thumb/"))}" alt="{e(g["alt"])}"><figcaption class="cap">{e(g["caption"])}</figcaption></figure>'
         for g in photos[:3]) + "</div>"
     ov_head, ov_tail = "", ""
 else:
@@ -204,25 +209,58 @@ experience = f"""
 page("experience/", "Experience", experience)
 
 # ---------- Travels ----------
+counts = [sum(1 for g in photos if g.get("trip") == i) for i in range(len(trips))]
 trip_html = "".join(
     f'<div class="trip"><h3>{e(t["title"])}</h3><div class="when">{e(t["when"])}</div><p>{e(t["story"])}</p>'
     f'<div class="places">{e(", ".join(p["name"] for p in t["places"]))}</div>'
-    f'<a class="more" href="#map" data-focus="{i}">Show on the map</a></div>'
+    f'<a class="more" href="#map" data-focus="{i}">Show on the map</a>'
+    + (f'<a class="more" href="#photos" data-show="{i}">See {counts[i]} photos</a>' if counts[i] else '')
+    + '</div>'
     for i, t in enumerate(trips))
-gal = ('<div class="gallery">' + "".join(
-    f'<figure class="print"><img loading="lazy" src="../{e(g["src"])}" alt="{e(g["alt"])}"><figcaption class="cap">{e(g["caption"].rsplit(". ",1)[0])}<small>{e(g["caption"].rsplit(". ",1)[-1]).replace("Sri Lanka","Sri&nbsp;Lanka")}</small></figcaption></figure>'
-    for g in photos) + "</div>") if photos else '<p class="waiting">Photos are on their way.</p>'
+def fig(g):
+    w, h = g["w"], g["h"]
+    cap, place = g["caption"].rsplit(". ", 1) if ". " in g["caption"] else (g["caption"], "")
+    return (f'<figure class="print" data-trip="{g.get("trip", "")}"><a href="../{e(g["src"])}" class="zoom">'
+            f'<img loading="lazy" decoding="async" src="../{e(g["src"].replace("photos/", "photos/thumb/"))}" width="{w}" height="{h}" alt="{e(g["alt"])}"></a>'
+            f'<figcaption class="cap">{e(cap)}<small>{e(place).replace("Sri Lanka", "Sri&nbsp;Lanka")}</small></figcaption></figure>')
+gfilter = ('<div class="filter" role="group" aria-label="Filter photos by trip"><button type="button" aria-pressed="true" data-t="all">All</button>'
+           + "".join(f'<button type="button" aria-pressed="false" data-t="{i}">{e(t["title"].split(":")[0] if i != 3 else "East coast loop")} ({counts[i]})</button>'
+                     for i, t in enumerate(trips) if counts[i]) + '</div>')
+gal = (gfilter + '<div class="gallery" style="margin-top:22px">' + "".join(fig(g) for g in photos) + "</div>"
+       + '<dialog id="lb" aria-label="Photo"><img alt=""><p class="lbcap"></p>'
+         '<button type="button" class="lbx" aria-label="Close">×</button>'
+         '<button type="button" class="lbp" aria-label="Previous">‹</button><button type="button" class="lbn" aria-label="Next">›</button></dialog>'
+       ) if photos else '<p class="waiting">Photos are on their way.</p>'
+gallery_js = """
+  <script>
+  (()=>{
+  const figs=[...document.querySelectorAll('.gallery figure')],btns=[...document.querySelectorAll('[aria-label="Filter photos by trip"] button')];
+  const show=t=>{btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===String(t)));figs.forEach(f=>f.hidden=!(t==='all'||f.dataset.trip===String(t)));};
+  btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+  document.querySelectorAll('[data-show]').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();show(a.dataset.show);document.getElementById('photos').scrollIntoView({behavior:'smooth'});}));
+  document.querySelectorAll('[data-focus]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.focus)));
+  const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.lbcap');let cur=0;
+  const vis=()=>figs.filter(f=>!f.hidden);
+  const open=f=>{const v=vis();cur=v.indexOf(f);const a=f.querySelector('a'),i=f.querySelector('img');im.src=a.href;im.alt=i.alt;cap.textContent=f.querySelector('figcaption').textContent.replace(/([a-z.])([A-Z])/,'$1 · $2');if(!lb.open)lb.showModal();};
+  const step=d=>{const v=vis();open(v[(cur+d+v.length)%v.length]);};
+  figs.forEach(f=>f.querySelector('a').addEventListener('click',ev=>{ev.preventDefault();open(f);}));
+  lb.querySelector('.lbx').onclick=()=>lb.close();lb.querySelector('.lbp').onclick=()=>step(-1);lb.querySelector('.lbn').onclick=()=>step(1);
+  lb.addEventListener('click',ev=>{if(ev.target===lb)lb.close();});
+  lb.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')step(-1);if(ev.key==='ArrowRight')step(1);});
+  let x0=null;lb.addEventListener('touchstart',ev=>x0=ev.touches[0].clientX,{passive:true});lb.addEventListener('touchend',ev=>{if(x0===null)return;const dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)step(dx<0?1:-1);x0=null;});
+  })();
+  </script>"""
 travels = f"""
     <div class="page-head"><h1>Travels</h1><p>{e(D['travel_intro'])}</p>
       <p class="hand">{len(countries)} countries ({e(', '.join(countries))}), {len(places)} places so far.</p></div>
     <div id="map" role="region" aria-label="Map of places visited"></div>
     <div class="map-note"><span>Click a green number to open it up, or an orange dot for the place.</span><a href="#" id="reset">Show everything</a></div>
     <section><h2>Trips</h2><div class="trips" style="margin-top:14px">{trip_html}</div></section>
-    <section><h2>Photos</h2><div style="margin-top:14px">{gal}</div></section>
+    <section id="photos"><h2>Photos</h2><div style="margin-top:14px">{gal}</div></section>
 """
 reset_js = "\n  <script>document.getElementById('reset').addEventListener('click',ev=>{ev.preventDefault();const b=new maplibregl.LngLatBounds();" \
            + json.dumps([[p["lng"], p["lat"]] for p in places]) + ".forEach(c=>b.extend(c));tripMap.fitBounds(b,{padding:50});});</script>"
-page("travels/", "Travels", travels, extra_head="\n  " + MAPLIBRE_CSS, extra_tail=map_script(trips, "map", True) + reset_js)
+page("travels/", "Travels", travels, extra_head="\n  " + MAPLIBRE_CSS, extra_tail=map_script(trips, "map", True) + reset_js + gallery_js)
 
 # ---------- Everything ----------
 groups = [dict(group=g["group"], items=list(g["items"])) for g in D["everything"]]

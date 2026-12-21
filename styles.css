@@ -116,3 +116,14 @@ footer a{color:var(--soft)}
   .pubs li,.timeline li{grid-template-columns:1fr;gap:2px}
 }
 @media print{.bar nav,.actions,.skip-link{display:none}a{color:inherit;border:0}}
+
+.gallery .zoom{display:block;border:0;cursor:zoom-in}
+.gallery img{height:auto}
+.trip .more+.more{margin-left:22px}
+#lb{border:0;padding:0;background:transparent;max-width:min(94vw,1500px);max-height:94vh;overflow:visible}
+#lb::backdrop{background:rgba(18,18,16,.94)}
+#lb img{display:block;max-width:min(94vw,1500px);max-height:84vh;width:auto;height:auto;margin:0 auto;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#lb .lbcap{color:#f3f1ea;text-align:center;font:500 24px/1.2 Caveat,cursive;margin:12px 0 0}
+#lb button{position:fixed;background:none;border:0;color:#f3f1ea;font:400 46px/1 Inter,system-ui,sans-serif;cursor:pointer;padding:10px 16px;opacity:.8}
+#lb button:hover,#lb button:focus-visible{opacity:1}
+#lb .lbx{top:12px;right:14px}#lb .lbp{left:8px;top:50%;transform:translateY(-50%)}#lb .lbn{right:8px;top:50%;transform:translateY(-50%)}
