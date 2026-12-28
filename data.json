@@ -107,22 +107,6 @@
       "selected": true
     },
     {
-      "kind": "preprint",
-      "label": "Preprint",
-      "selected": false,
-      "topics": [
-        "recovery"
-      ],
-      "title": "Exercised, Rarely Recovered: What Public Reports Say About Recovery in 50 AI Agent Harnesses and Runtimes",
-      "authors": [
-        "Kaviru Hapuarachchi"
-      ],
-      "venue": "Preprint, 2026",
-      "links": {
-        "data": "https://zenodo.org/records/24122560"
-      }
-    },
-    {
       "kind": "report",
       "label": "Report",
       "topics": [
